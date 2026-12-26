@@ -1,0 +1,24 @@
+[package]
+name = "meridian-ml-workflow"
+version = "0.0.0"
+description = "AI/ML research team layered on meridian-dev-workflow — research-lead, research-tech, research-reviewer, and experimental-validity skills for LLM, RL, and image/multimodal work."
+authors = ["Jimmy Yao <dev.jimm.py@gmail.com>"]
+repository = "https://github.com/haowjy/meridian-ml-workflow"
+requires-mars = ">=0.51.0"
+requires-meridian = ">=0.30.0"
+schema = 1
+
+[package.tools]
+"bash(pkill -f *)" = "deny"
+"bash(killall *)" = "deny"
+
+[dependencies.meridian-dev-workflow]
+url = "https://github.com/haowjy/meridian-dev-workflow"
+version = ">=0.38.11, <0.39.0"
+
+[local-dependencies.meridian-prompter]
+url = "https://github.com/meridian-flow/meridian-prompter"
+
+[settings]
+targets = [".codex", ".claude", ".opencode", ".agy"]
+models_cache_ttl_hours = 24
