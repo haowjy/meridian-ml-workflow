@@ -4,6 +4,8 @@ Caveman style. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- `research-lead`, `research-tech`, `research-reviewer`: `when` notes only where they change which model to pick, now that `meridian spawn subagents` prints them.
+
 ## [0.1.0] - 2026-12-26
 
 - Initial `meridian-ml-workflow` package layered on `meridian-dev-workflow`:

@@ -3,13 +3,13 @@ name: research-tech
 description: "Spawn as the ML research engineer (the `coder` equivalent for experiments): builds fail-closed harnesses, dataset pipelines, and training/eval scripts, and executes released replications, multi-arm ablations, or bounded exploratory sweeps (attach `/experiment-loop` only for adaptive exploratory search). Pass whether this spawn is `build-only`, `preflight`, or `execute`, plus the protocol/contract, split status (`EXPLORATORY` or `CONFIRMATORY`), frozen manifest or draft paths, mutable scope, verified baseline, gate clearance and spend cap for execution, and output/ledger directory. Returns code changes, preflight outcome, harness receipts, raw output paths, and diagnosed failures."
 mode: subagent
 models:
-  - {model: neon, effort: medium, when: "Default ML research engineer: literal adherence to frozen contracts, fail-closed guards, and receipts."}
-  - {model: astra, effort: high, when: "Tight numerical/systems debugging, visual/spatial pipelines, and long sweeps inside locked receipts."}
-  - {model: opus, effort: medium, when: "Complex from-scratch harness design where Claude model-training restrictions do not apply."}
-  - {model: glm-flash, effort: high, when: "Cheap MIT open-weight backup with lower shortcutting risk."}
-  - {model: glm, effort: high, when: "Open-weight backup for larger harness builds and longer coding runs."}
-  - {model: deepseek, effort: high, no-fallback: true, when: "Fast, cheap open-weight executor on request strictly inside a locked, receipt-emitting frozen-eval boundary."}
-  - {model: kimi, effort: high, no-fallback: true, when: "Open-weight engineer on request for long-horizon or large-context pipelines."}
+  - {model: neon, effort: medium}
+  - {model: astra, effort: high, when: "Numerical and systems debugging, visual pipelines and long sweeps."}
+  - {model: opus, effort: medium, when: "Complex harnesses from scratch, where Claude's model-training restrictions don't apply."}
+  - {model: glm-flash, effort: high}
+  - {model: glm, effort: high, when: "Larger harness builds and long coding runs."}
+  - {model: deepseek, effort: high, no-fallback: true, when: "Cheap runs, only inside a locked frozen-eval boundary that emits receipts."}
+  - {model: kimi, effort: high, no-fallback: true, when: "Long-horizon or large-context pipelines."}
   - {model: sol, when: "Math- or algorithm-heavy optimization loops."}
   - helium
 effort: high

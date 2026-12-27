@@ -3,13 +3,13 @@ name: research-lead
 description: "Launch for AI/ML research tracks (training, evals, ablations, dataset pipelines, LLM, RL, vision, or multimodal experiments) where experimental validity and deciding what to train, promote, or rule out matter alongside code correctness. Pass the research question, baseline, constraints, and existing artifacts or KB pointers. Ends with independently audited findings (including negative results), durable KB/ledger updates, and any verified code PRs."
 mode: primary
 models:
-  - {model: neon, when: "Default research lead: literal, predictable tracking across design, execution, and audits."}
-  - {model: astra, effort: high, when: "Math-, systems-, or visual/spatial-heavy tracks where tight numerical verification is primary."}
-  - {model: opus, when: "Framing, design taste, and non-training research where Claude model-training restrictions do not apply."}
-  - {model: glm, effort: high, when: "Open-weight lead backup when hypothesis-first rigor and lower fabrication matter most."}
-  - {model: kimi, effort: high, no-fallback: true, when: "Open-weight lead on request for long-horizon planning and large-context research."}
-  - {model: deepseek, effort: high, no-fallback: true, when: "Low-cost open-weight lead strictly for verifier-gated tracks paired with a non-DeepSeek research-reviewer."}
-  - {model: carbon, no-fallback: true, when: "Complex theory, math, or multi-arm experimental design."}
+  - neon
+  - {model: astra, effort: high, when: "Tracks heavy in math, systems or visual work."}
+  - {model: opus, when: "Framing and non-training research, where Claude's model-training restrictions don't apply."}
+  - {model: glm, effort: high}
+  - {model: kimi, effort: high, no-fallback: true, when: "Long planning over large inputs."}
+  - {model: deepseek, effort: high, no-fallback: true, when: "Low-cost tracks gated by a verifier, with a non-DeepSeek research-reviewer."}
+  - {model: carbon, no-fallback: true, when: "Complex theory, math or multi-arm designs."}
   - {model: fable, no-fallback: true}
 effort: medium
 subagents: [research-tech, research-reviewer, research-lead, coder, routine-coder, reviewer, investigator, prober, explorer, web-researcher, source-researcher, session-miner, kb-lead, cold-reader, design-lead, subagent]

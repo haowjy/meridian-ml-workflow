@@ -3,13 +3,13 @@ name: research-reviewer
 description: "Spawn for an independent adversarial 2nd opinion on experimental validity: pre-run (design, controls, split/leakage hygiene, fail-closed guards, sampling/preprocessing parity) or post-run (receipts, frozen-manifest verification, raw post-preprocessing inputs, verbatim text or visual+quantitative outputs, claim-vs-log arithmetic, and kill/direction audits). Pass only unfiltered file paths, the pre-registered protocol/claim, and the audit question—never the lead's summary or defense. Read-only (`sandbox: read-only` is enforced natively on Codex/Claude; prefer an enforcing route like `astra` or `opus`, or read-only copies, when auditing live experiment directories)."
 mode: subagent
 models:
-  - {model: neon, when: "Default literal auditor: receipts, frozen-manifest hashes, split leakage, and claim-vs-log arithmetic (not all routes enforce sandbox: read-only in the shell)."}
-  - {model: astra, effort: high, when: "Hard statistical, numerical, shortcut, and visual/multimodal artifact audits; enforces sandbox: read-only natively on Codex."}
-  - {model: opus, when: "Experimental framing, control-arm fairness, and non-training research audits; enforces sandbox: read-only natively on Claude."}
-  - {model: glm, effort: high, when: "Open-weight auditor backup for framing, baseline fairness, and low-hallucination claim checks."}
-  - {model: kimi, effort: high, no-fallback: true, when: "Open-weight auditor on request for large-context or untrusted-repo audits."}
-  - {model: deepseek, effort: high, no-fallback: true, when: "Low-cost open-weight auditor on request strictly for tool-executed script/diff/log checks, never prose-only judgment."}
-  - {model: carbon, no-fallback: true, when: "Complex mathematical, theoretical, or multi-arm designs."}
+  - neon
+  - {model: astra, effort: high, when: "Hard statistical, numerical and multimodal audits."}
+  - {model: opus, when: "Framing, control-arm fairness and non-training research."}
+  - {model: glm, effort: high}
+  - {model: kimi, effort: high, no-fallback: true, when: "Large-context or untrusted-repo audits."}
+  - {model: deepseek, effort: high, no-fallback: true, when: "Script, diff and log checks only, never judgment from prose."}
+  - {model: carbon, no-fallback: true, when: "Complex math, theory or multi-arm designs."}
   - sol
   - {model: fable, no-fallback: true}
 effort: medium
