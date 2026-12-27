@@ -1,6 +1,6 @@
 [package]
 name = "meridian-ml-workflow"
-version = "0.1.0"
+version = "0.1.1"
 description = "AI/ML research team layered on meridian-dev-workflow — research-lead, research-tech, research-reviewer, and experimental-validity skills for LLM, RL, and image/multimodal work."
 authors = ["Jimmy Yao <dev.jimm.py@gmail.com>"]
 repository = "https://github.com/haowjy/meridian-ml-workflow"
