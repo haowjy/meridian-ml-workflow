@@ -4,6 +4,8 @@ Caveman style. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-28
+
 - Remove `/experiment-loop` (fold bounded exploratory iteration into `/research-workflow`, requiring clean commits per measured attempt and escalating plateaus to the lead) and delete duplicate `experiment-design/resources/levers-and-knobs.md`.
 - Narrow pre-run `research-reviewer` gates to paid work (including paid preflight), bulk-generation canaries, and locked `CONFIRMATORY` runs, scoped to the released stage with a 2-round pre-run cap before `/structure-rethink` or escalation; separate `reviewer` (once before PR merge) from `research-reviewer`.
 - Calibrate `/experiment-audit` against forged-receipt / malicious-caller and toy-fuzzing threat models while keeping reachable confounds and paid spend-cap breaches blocking, and require post-run audits to verify controls/isolation/shortcuts on ungated runs.
