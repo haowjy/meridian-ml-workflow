@@ -55,13 +55,33 @@ even when thinking is disabled).
 - **Match judge capacity and family:** tiny frozen reward encoders easily fail
   or induce length collapse against much larger writers; cross-family judging
   reduces self-preference but still needs per-pair saturation checks.
-- **Test RL judges for reward exploitation before training:** run pre-RL
-  adversarial and benign-formatting probes (empty output, stripped punctuation,
-  token-leak gibberish, template stubs, benign typography shifts). Where probes
-  fail, address them (for example via deterministic Layer-0 vetoes or
-  train-only anti-hack contrasts) before using the judge as an RL reward.
-- **Score full outputs, not opening excerpts,** and select judge checkpoints on
-  free-running swap-debiased validation metrics (AUC / calibrated NLL) rather
-  than teacher-forced `eval_loss` alone.
+- **Test RL judges and reward filters before training:** run pre-RL adversarial
+  and benign-formatting probes (empty output, stripped punctuation, token-leak
+  gibberish, template stubs, benign typography shifts). Before launching RL,
+  dry-run the reward and any deterministic Layer-0 vetoes on the actual training
+  prompt mix to confirm false vetoes do not dominate advantage share (for
+  example, length minimums firing on short edit/trim tasks).
+- **Check every truncation layer end-to-end:** verify char caps, prompt builders,
+  and tokenizer `max_seq_len` left/right truncation together so prompts or
+  passages are never silently clipped inside one layer while another looks
+  uncapped. Score full outputs, not opening excerpts, and select judge
+  checkpoints on free-running swap-debiased validation metrics (AUC / calibrated
+  NLL) rather than teacher-forced `eval_loss` alone.
+- **Schema/compiler pass does not prove semantic grounding:** when extraction or
+  generation prompts require rich structure (relations, beliefs, citations,
+  spatial links), audit passing outputs on a small canary for fabricated edges
+  or pretraining-memory leaks before scaling up.
 - **Keep an external anchor:** a benchmark written from the same taxonomy as
   training tasks can prove the policy moved, never that it improved.
+
+## Human Blind Checks
+
+When building a blind human spot-check or calibration sheet:
+
+- Separate distinct evaluation axes instead of bundling them (for example,
+  novelty/freshness vs. engagement/quality) and include a **"Both Bad /
+  Neither"** option.
+- State plainly at the top what the rater is comparing (full scenes, premises,
+  edits) and define any task shorthand inline.
+- Spot-check 2 pairs first to catch obvious arm tells or broken prompts before
+  asking a human to rate 20+ pairs.

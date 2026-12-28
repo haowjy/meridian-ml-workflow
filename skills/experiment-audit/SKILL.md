@@ -1,6 +1,6 @@
 ---
 name: experiment-audit
-description: "Load for an adversarial pre-run or post-run audit of an AI/ML experiment, dataset, or result before trusting, spending, promoting, or ruling out a variant: receipts, raw inputs/outputs, arithmetic, and verdicts."
+description: "Load for an adversarial pre-run or post-run audit of an AI/ML experiment, dataset, or result before paid/confirmatory spend, promotion, headline reporting, or ruling out a variant: receipts, raw inputs/outputs, arithmetic, and verdicts."
 model-invocable: false
 metadata:
   type: reference
@@ -8,78 +8,96 @@ metadata:
 
 # Experiment Audit
 
-Report only what invalidates the scientific claim or hides a confound; leave
-code style to `reviewer`. The consuming project's instructions and the
-pre-registered protocol govern defaults and tolerances.
+Report only what invalidates the scientific claim, hides a confound, or breaches
+the approved hard spend cap; leave code style to `reviewer`. The consuming
+project's instructions and the pre-registered protocol govern defaults and
+tolerances.
 
-**Scope calibration (find vs. propose):** Report anything actually wrong that
-is reachable through this project's real data or supported usage, then keep
-proposed fixes in scope. Before running an extra check or proposing a guard,
-answer: *what specific reachable failure would this detect, and what would
-change if it occurred?* No answer means skip it.
+## Scope Calibration and Threat Model
 
-Doubt unusually clean or large wins most: big gaps are more likely to be
-leakage, silent substitutions, weak controls, or metric inversion than
-breakthroughs until the raw artifacts prove otherwise.
+Audit **reachable defects** on actual runners, real datasets, or realistic model
+outputs that can flip the declared scientific conclusion or blow a real spend
+cap. Before running an extra check or proposing a guard, answer: *what specific
+reachable failure would this detect, and what decision would change if it
+occurred?* No answer means skip it.
+
+- **Do not return `confounded` for adversarial-caller or toy-fuzzing threat
+  models:** mutating mock receipts in memory, feeding hand-crafted malformed
+  JSON to internal helpers, hypothetical off-protocol CLI overrides when the
+  registered run config is clean, or contrived natural-language edge cases
+  against a heuristic verifier that real model outputs do not trigger. Note
+  bounded operational caveats in `valid with caveats`—or skip them.
+- **Stage-match pre-run audits:** audit only the stage being released (never
+  block Stage 1 training on downstream Stage 2/3 code). Reserve strict resume,
+  billing-cap, and lock checks for paid or `CONFIRMATORY` runs.
+- Doubt unusually clean or large wins most: big gaps are more likely to be
+  leakage, silent substitutions, weak controls, or metric inversion than
+  breakthroughs until raw artifacts prove otherwise.
 
 ## Read Raw Artifacts Directly
 
-Inspect code diffs, frozen reference manifests, harness receipts, raw
-post-preprocessing inputs, and raw outputs directly; ignore any narrative
-summary or defense if passed. Run verification checks via read-only inline
-commands without mutating repository source, datasets, caches, or run outputs.
+Inspect code diffs, split/rubric pins, `receipt.json`, raw post-preprocessing
+inputs, and raw outputs directly; ignore any narrative summary or defense if
+passed. Run verification checks via read-only inline commands without mutating
+repository source, datasets, caches, or run outputs.
 
-## Pre-Run Audit (Design, Dataset, or Harness)
+## Pre-Run Audit (Paid Spend, Bulk Canary, or `CONFIRMATORY` Gate)
 
-Check before compute is spent or a new dataset/evaluator is trusted:
+Check for the stage being released:
 
 - **Controls, split contract, and ceilings:** Does every arm share the same
   budget, preprocessing, and train-val-selected corrections? Are `EXPLORATORY`
-  tuning splits separated from the reserved `CONFIRMATORY` split, and does
-  preflight avoid scoring confirmation examples? Can every arm reach the
-  targets it is scored on?
-- **Unit-of-generalization isolation:** Are splits isolated at the entity,
-  group, session, or cohort level that the scientific claim generalizes across?
-  Are plausible non-content shortcuts checked?
-- **Fail-closed provenance and receipt wiring:** Does the harness verify the
-  frozen reference manifest, fail closed on unintended smoke/placeholder
-  substitutions (while allowing explicitly declared experimental inputs), and
-  preserve inspectable post-preprocessing `(item_id, arm)` input/output links?
-- **Model, harness, and preprocessing parity:** Are official model-card
-  prompt/thinking/sampling settings and transforms verified from primary docs,
-  and does the harness avoid masking genuine model failures?
+  tuning splits separated from reserved `CONFIRMATORY` splits, and does
+  preflight avoid scoring confirmation examples? Can every arm reach the targets
+  it is scored on?
+- **Unit-of-generalization isolation & shortcuts:** Are splits isolated at the
+  entity, group, session, franchise, or cohort level that the claim generalizes
+  across? On bulk data/generation canaries, do raw outputs pass semantic
+  grounding and non-content shortcut checks (not just schema/compiler pass)?
+- **Provenance, spend cap, and fail-closed wiring:** Does the run execute from
+  a clean git commit (with the pipeline script inside git, not out-of-tree),
+  verify actual split, rubric, and fixed-config hashes against approved pins at
+  startup, crash instead of silently using smoke/dummy fixtures, verify
+  immutable model/adapter/embedder identities, and emit `receipt.json` plus
+  inspectable post-preprocessing `(item_id, arm)` input/output links? On paid
+  runs, does the released runner's spend accounting—including supported retries
+  and resume—enforce the approved hard cap?
+- **Model, truncation, and harness parity:** Are official model-card
+  prompt/thinking/sampling settings verified from primary docs, are all
+  truncation layers consistent end-to-end, and does the harness avoid masking
+  genuine model failures?
 
 ## Post-Run Audit (Wins, Revised Comparisons, and Variant Kills)
 
+For comparisons without a passing pre-run audit, or whose setup changed after
+the pre-run audit, also check the applicable controls, split isolation,
+shortcuts, and parity above against what actually ran.
+
 Run every check that applies; cite exact file paths, row IDs, and commands:
 
-1. **Receipt and frozen-manifest integrity.** Verify a harness-emitted receipt
-   exists, `frozen_manifest_observed_hash == frozen_manifest_ref_hash`,
-   `input_provenance == "declared_experimental"`, and no silent task
-   substitution occurred. Verify model identity by access tier: for accessible
-   weights, check `real_optimizer_steps > 0` and
-   `model_init_hash != model_final_hash` on trained arms, and the expected
-   frozen model hash on inference arms; for hosted models or judges, check
-   logged model/version IDs, provider fingerprint if exposed, sampling settings,
-   and raw request/response evidence, noting what remains unverifiable. Reconcile
-   the receipt against the run's saved commit or reconstructible patch—confirm
-   no edit altered the frozen comparison contract or an executing revision.
+1. **Receipt and provenance integrity.** Verify `receipt.json` exists,
+   `git_sha` matches the measured code (and the script lived in git),
+   split, rubric, and fixed-config hashes match their approved pins,
+   `input_provenance == "declared_experimental"`, and no silent substitution
+   occurred. For local weights and embedders, verify immutable revision or
+   content identities against the declared arm, and on trained arms check
+   `real_optimizer_steps > 0` and weight-delta / log-prob shift past serving
+   precision; for hosted models or judges, check logged model/version IDs,
+   sampling settings, and raw request/response logs, noting what remains
+   unverifiable.
 2. **Eval-code integrity and claim ceiling.** Check for self-referential score
-   normalization (dividing by a model's own max/mean without raw scores or
-   shared baseline scaling), dead metric functions defined in eval scripts but
-   never called, scope language exceeding actual `N`/seeds ("comprehensive" on
-   a tiny pilot), and any outcome claim exceeding its declared evidence source
-   and ceiling (e.g., `synthetic_proxy` reported as real-world performance, or
-   `model_judge` reported beyond demonstrated calibration and transfer bounds).
+   normalization without raw/baseline scores, dead metric functions never
+   called, scope language exceeding actual `N`/seeds, and any claim exceeding
+   its evidence source (e.g., synthetic or judge preference reported as proven
+   real-world performance).
 3. **Post-preprocessing input forensics.** Open actual serialized inputs fed to
    each arm (not only loader code). Check for duplicated/placeholder slots,
-   leaked answers or pre-drafted targets inside prompts, broken formatting, or
-   arm-specific preprocessing skew.
+   leaked answers or pre-drafted targets inside prompts, broken formatting,
+   hidden truncation, or arm-specific preprocessing skew.
 4. **Verbatim / raw output inspection across all regimes.** Read full
-   outputs—not opening excerpts—across **winners, losers, and ruled-out
-   arms**:
-   - On wins: catch metric inversion (e.g., low perplexity from echoing prompt
-     tags), target copying, format hacks, or weak strawman controls.
+   outputs—not opening excerpts—across **winners, losers, and ruled-out arms**:
+   - On wins: catch metric inversion, target copying, format hacks, fabricated
+     compiler-passing structure, or weak strawman controls.
    - On negative results / kills: confirm the variant failed on valid inputs
      rather than a broken loader, weaker baseline setup, duplicated feature
      slot, truncation cap, or bad seed.
@@ -96,10 +114,12 @@ Run every check that applies; cite exact file paths, row IDs, and commands:
 
 ## Blocking Defects
 
-If your findings—or the run's own notes or logs—identify a broken baseline,
-silent substitution, leakage, missing raw evidence, or uninterpretable metric,
-that **blocks** the claim. Never issue a clean or caveated approval that leaves
-a fatal confound buried in notes.
+If raw artifacts—or the run's own logs or runner code—identify a broken
+baseline, silent substitution, leakage, missing raw evidence, uninterpretable
+metric that affects the claim, or a reachable breach of the approved hard spend
+cap on a paid run, that **blocks** the claim or launch. Never issue a clean or
+caveated approval that leaves a fatal confound or spend-cap breach buried in
+notes.
 
 ## Optional High-Stakes Kill-Argument Mode
 
@@ -131,15 +151,16 @@ magnitude thresholds. If the experiment is sound, list the exact checks cleared
 
 End with one stage-matched verdict:
 
-- **`valid`** — *Pre-run:* design, controls, splits, frozen manifest, and
+- **`valid`** — *Pre-run:* stage design, controls, splits, provenance, and
   receipt wiring support the planned claim. *Post-run:* receipt, inputs,
   outputs, and recomputed math support the claim (win, revised comparison, or
   kill) within stated bounds.
 - **`valid with caveats`** — *Pre-run or post-run:* core claim holds; minor
-  limitations bounded by stated scope/magnitude cannot flip the decision.
-- **`needs evidence`** — missing design details, frozen manifest, receipt,
+  limitations or bounded operational caveats cannot flip the decision.
+- **`needs evidence`** — missing design details, split/rubric pin, receipt,
   post-preprocessing artifacts, baseline sanity check, or noise-floor check
   prevents verification; blocks until supplied.
-- **`confounded`** — blocking defect invalidates the design or claim (win or
-  kill); blocks spend, promotion, reporting, or ruling out the arm until fixed
-  and re-verified.
+- **`confounded`** — reachable blocking defect invalidates the stage design or
+  claim (win or kill), or breaches an approved hard spend cap on a paid run;
+  blocks paid/confirmatory spend, promotion, reporting, or ruling out the arm
+  until fixed and re-verified.

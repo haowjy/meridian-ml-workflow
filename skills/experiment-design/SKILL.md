@@ -1,6 +1,6 @@
 ---
 name: experiment-design
-description: "Load when designing or building an AI/ML experiment, dataset split, training recipe, or evaluation harness: matched controls, frozen manifests, fail-closed provenance, Experiment Receipts, and domain checks."
+description: "Load when designing or building an AI/ML experiment, dataset split, training recipe, or evaluation harness: matched controls, clean-git & split-hash provenance, fail-closed inputs, compact receipts, realistic preflights, and domain checks."
 model-invocable: false
 metadata:
   type: reference
@@ -9,110 +9,93 @@ metadata:
 # Experiment Design
 
 Design experiments so a win, a loss, and a surprise are each interpretable
-without guessing. The consuming project's instructions and the declared
-research question govern defaults; apply each check to the claim being tested.
-Encode validity guards in harness code and manifests first—prose rules alone
-fail under optimization pressure.
+without guessing. The consuming project's instructions and the declared research
+question govern defaults; apply each check to the claim being tested. Verify
+current model cards, chat templates, thinking switches, and library defaults
+from primary docs or source before locking configs—never trust training-cutoff
+memory.
 
 ## Hypothesis, Controls, and Split Contract
 
 Record in the stage brief before running:
 
-- **Hypothesis and mechanism:** what change is tested and why it should move
-  the target behavior (not only a proxy score).
-- **Evaluation type and claim ceiling (per reported outcome):** declare the
-  evidence source and claim ceiling for each reported outcome—for example,
-  `real_gt` (dataset ground truth → performance on the tested population and
-  protocol), `model_judge` (automated/LLM judge → judge preference within
-  demonstrated calibration and transfer bounds), `synthetic_proxy`
-  (model-generated reference → proxy consistency only), `self_supervised_proxy`
-  (relative movement only), `simulation_only` (qualified in-simulation claim),
-  or `human_eval` (subject to blind protocol and inter-rater stats). Name the
-  source explicitly when a study mixes outcomes or uses another evaluation type.
-- **Split status and boundaries:** declare `EXPLORATORY` vs `CONFIRMATORY`,
-  the allowed tuning/dev split, and the separately reserved confirmation split.
-  Adaptive search runs strictly on exploratory splits; `CONFIRMATORY` runs the
-  locked protocol once with zero adaptive retries or selection on its outputs.
-- **Matched controls:** vary one meaningful axis per comparison. Match compute,
-  token/step budget, preprocessing, and post-hoc corrections (popularity
-  scaling, logit temperature, threshold selection) across arms. Choose free
-  hyperparameters and checkpoints strictly on train-validation folds, never on
-  the reported dev or confirmation split.
-- **Ceilings:** compute and report each arm's upper bound alongside its score
-  (candidate-pool coverage, answer cap, truncation rate).
-- **Don't mask model failures in the harness:** when training or evaluating a
-  model, leave genuine model failures in to be scored rather than adding
-  unapproved retry loops, loop-breakers, or extra nudges; fix only real
-  harness bugs.
-- **Proxy scope:** when a run uses a smaller, quantized, or reduced proxy that
-  differs from the declared deployment or study target, label it a plumbing
-  check and state explicitly what transfers.
+- **Hypothesis and mechanism:** what change is tested and why it should move the
+  target behavior (not only a proxy score).
+- **What each metric proves (claim ceiling):** state the evidence source for
+  every reported outcome (ground truth, LLM/automated judge, synthetic or
+  self-supervised proxy, simulation, or blind human eval) and what it cannot
+  prove on its own.
+- **Split boundaries:** declare `EXPLORATORY` vs `CONFIRMATORY`
+  (`/research-workflow`), the allowed tuning split, and the reserved
+  confirmation split.
+- **Matched controls and ceilings:** vary one meaningful axis per comparison.
+  Match compute, token/step budget, preprocessing, and train-val-selected
+  post-hoc corrections (temperature, thresholds, popularity scaling) across
+  arms. Compute and report each arm's upper bound alongside its score (pool
+  coverage, answer cap, truncation rate).
+- **Don't mask model failures in the harness:** leave genuine model failures in
+  to be scored rather than adding unapproved retry loops, loop-breakers, or
+  extra nudges; fix only real harness bugs.
 - **Win, kill, and stop rules:** state what clears the noise floor (multi-seed
   or bootstrap variance), what secondary or general-capability regressions veto
   a keep, and what stops the run before seeing results.
 
-## Frozen Reference Manifest
+## Clean-Git Provenance, Split Pinning, and Fail-Closed Inputs
 
-Freeze a content-hash manifest (SHA-256 of evaluation scripts, rubrics, split
-files, and fixed protocol config) before running. Keep frozen paths separate
-from tunable recipe code, and have the harness verify the actual bytes against
-the reference manifest on startup and fail closed on mismatch.
+- **Put audited scripts in git:** Pipeline, training, and evaluation scripts
+  that produce audited datasets or results belong in version control (never
+  out-of-tree scratch/work scripts that invalidate `git_sha`), and measured runs
+  execute from a clean git commit.
+- **Freeze and verify data and protocol—not shared package globs:** Before
+  running, pin content hashes of the **split files, rubrics, and fixed protocol
+  config**, and have the runner verify the actual bytes against those approved
+  pins at startup and stop on mismatch. Do not SHA-256 pin broad globs of shared
+  source `*.py` files in a manifest validator: git already hashes code, and
+  pinning package files blocks `/structure-rethink` cleanup and breaks unrelated
+  merges.
+- **Fail closed on missing inputs:** Crash when a declared model, embedder, or
+  dataset fails to load instead of silently falling back to dummy, random, hash,
+  or placeholder fixtures. If smoke fixtures are explicitly enabled for a test,
+  stamp the run and output directory `smoke_fixture` so it cannot enter real
+  comparisons.
 
-## Authorized Inputs vs. Fail-Closed Smoke Guards
+## Compact Harness Receipt (`receipt.json`)
 
-Separate **authorized experimental inputs** (including intentional synthetic
-training corpora explicitly declared by the protocol) from **unintended test
-substitutions or smoke fixtures** (hash/random embeddings, dummy placeholders,
-duplicated fallback slots, uncalibrated mock judges):
+Have the runner script—never agent prose—write a small `receipt.json` beside
+each run's outputs:
 
-- Require positive provenance allowlists for declared models, embedders, and
-  datasets so load failures crash instead of silently degrading.
-- Reject smoke/placeholder fixtures by default (`allow_smoke_fixtures=False`).
-  When explicitly opted in, stamp the run and output directory as
-  `smoke_fixture` so it cannot enter an official comparison.
-
-## Harness-Emitted Experiment Receipt and Inspectable Artifacts
-
-Have the runner script—never agent prose—write a machine-generated receipt
-(e.g., `receipt.json` plus a printed provenance header above any summary table)
-beside every run's outputs:
-
-- `run_id`, timestamp, exact command, config path/hash, `split_status`
-  (`EXPLORATORY` vs `CONFIRMATORY`), and `eval_type`
-- `git_sha`, dirty-tree status, `frozen_manifest_ref_hash`, and
-  `frozen_manifest_observed_hash` (must match)
-- `input_provenance` (`declared_experimental` vs `smoke_fixture`), dataset and
-  split paths/hashes, and duplicate-input plus required-field/slot coverage
-  stats where structured inputs are assembled
+- `run_id`, timestamp, `git_sha` (clean), exact command, config path/hash, and
+  `split_status`
+- dataset, split, and rubric paths + hashes (plus `input_provenance`:
+  `declared_experimental` vs `smoke_fixture`)
 - model, adapter, and embedder identity:
-  - **accessible weights:** verify content hashes (`model_init_hash` matches the
-    frozen model hash in the reference manifest for inference arms;
-    `model_init_hash != model_final_hash` and `real_optimizer_steps > 0` for
-    trained arms),
-  - **hosted models or judges without accessible weights:** record requested and
-    returned model/version IDs, provider fingerprint if exposed, sampling
-    settings, and raw request/response evidence; state what remains
-    unverifiable and never claim frozen-weight equivalence from an API string
-- seed(s), requested vs completed vs truncated item counts, hardware/runtime
-  fingerprint, wall-clock duration, and raw output/log paths
+  - *local weights/embedders:* record each loaded model, adapter, and
+    embedder's immutable revision or content identity (not a mutable `latest/`
+    path) and verify it against the declared arm; for trained arms, also verify
+    `real_optimizer_steps > 0` and that weights actually moved past serving
+    precision (see `resources/llm-and-rl.md`)
+  - *hosted APIs/judges:* requested and returned model/version IDs, provider
+    fingerprint if exposed, sampling settings, and raw request/response logs
+    (note what remains unverifiable)
+- seed(s), `requested` / `completed` / `truncated` item counts, hardware/runtime
+  note, duration, and raw log/output paths
 - **Inspectable post-preprocessing link:** map each `(item_id, arm)` to the
-  exact post-preprocessing input and full output fed to/emitted by the model
-  (or deterministic reconstruction plus an execution-time digest), saving
-  representative inspectable examples—including failed and truncated items—for
-  audit under the project's data-handling rules.
+  exact post-preprocessing input and full output fed to/emitted by the model,
+  saving representative examples (including failures and truncations) for audit.
 
-## Preflight Sniff Test and Recoverability
+## Realistic Preflight and Recoverability
 
-Before launching a long or paid job, run one short (<5 min) preflight using
-**representative authorized non-confirmation inputs** (verify the confirmation
-path and manifest hash without scoring or inspecting reserved confirmation
-examples before the locked run):
+Before a long or paid job, run one short (<5 min) non-confirmation preflight on
+representative real inputs (verifying confirmation paths exist without scoring
+or inspecting confirmation examples):
 
-1. authorized inputs load cleanly and inspectable post-preprocessing artifacts save,
-2. frozen-manifest check, primary readout, and receipt emit cleanly,
-3. for trained arms, loss moves and parameter updates clear the serving dtype's
-   relative rounding floor (e.g., `‖ΔW‖ / ‖W‖` well above bf16's `~4e-3` floor;
-   see `resources/llm-and-rl.md`).
+1. real inputs load cleanly and post-preprocessing inputs/outputs +
+   `receipt.json` write cleanly,
+2. target sequence lengths/batch sizes clear real VRAM/memory limits and live
+   serving flags/reserves (e.g., thinking/answer token reserves) behave as
+   expected,
+3. remote storage/auth/resume paths work on the real environment, and for trained
+   arms loss moves and updates clear serving precision.
 
 Make long jobs resumable from saved checkpoints, and verify exact resume
 (optimizer, scheduler, RNG, weights) on a tiny run before trusting a long cloud
@@ -122,7 +105,6 @@ job.
 
 Open the matching resource before finalizing a design in that area:
 
-- Full lever/knob audit and verifying current assumptions before locking config: `resources/levers-and-knobs.md`
 - Dataset construction, splits, deduplication, or shortcut controls: `resources/data-and-splits.md`
-- LLM fine-tuning, RL, post-training, or LLM-as-a-judge evaluation: `resources/llm-and-rl.md`
+- LLM fine-tuning, RL, post-training, LLM-as-a-judge, or human blind checks: `resources/llm-and-rl.md`
 - Image, vision, diffusion, video, VLM, or medical-imaging work: `resources/image-and-multimodal.md`

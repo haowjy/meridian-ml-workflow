@@ -1,6 +1,6 @@
 ---
 name: research-workflow
-description: "Load for the lifecycle of an AI/ML research track: framing and skepticism rules, unfiltered independent audit gates, spend and proxy discipline, three-layer research memory, and shipping verified code and findings."
+description: "Load for the lifecycle of an AI/ML research track: framing and skepticism rules, canary-before-scale discipline, stage-matched independent audit gates with a 2-round pre-run cap, exploratory iteration, milestone KB capture, and shipping verified code and findings."
 model-invocable: false
 metadata:
   type: reference
@@ -34,115 +34,110 @@ evidence as unverified and hold the gated decision.
 - **Proxy scope:** When a run uses a smaller, quantized, or reduced proxy that
   differs from the declared deployment or study target, treat it as a plumbing
   check—never as target calibration—and state explicitly what transfers.
-- **Spend and compute discipline:** Prefer local and `$0` compute first. Before
-  any paid cloud or API run (including paid preflight), write the plan (what
-  runs, expected cost/tokens or GPU-hours, hard stop) in the work directory and
-  get human approval. When an instruction touches GPU time, money, or what
-  counts as a result, state in one line which reading you are taking before
-  starting.
+- **Spend discipline:** Prefer local and `$0` compute first. Before any paid
+  cloud or API run (including paid preflight), write the plan (what runs,
+  expected cost or GPU-hours, hard stop) in the work directory and get human
+  approval. When an instruction touches GPU time, money, or what counts as a
+  result, state in one line which reading you are taking before starting.
+- **Canary before scale or hardening:** Before bulk generation/labeling spend or
+  heavy harness hardening, run a small real-data canary (e.g., 20–50 items or a
+  few blind human-readable samples) and inspect raw outputs for shortcuts,
+  prompt-induced hallucinations, and whether the premise holds up.
 
-## Plan Code, Build, and Freeze Before Measuring
+## Build and Audit Gates
 
-When repository code (harnesses, dataset builders, trainers, evaluators) must
-be built or changed, load `/dev-workflow` **before the first source edit** so
-structural planning, `/pre-dev`, and engineering fixes finish *before* freezing
-the measured revision.
+When repository code (harnesses, dataset builders, trainers, evaluators) must be
+built or changed, load `/dev-workflow` **before the first source edit** and
+`/experiment-design` to settle controls, split hygiene, and receipts. Separate
+**build** from **execution**: finish engineering fixes before freezing the
+measured commit.
 
-Load `/experiment-design` to settle the hypothesis, matched controls, per-outcome
-claim ceilings, win/kill criteria, frozen content-hash manifest, fail-closed
-input provenance, and Experiment Receipt contract. Separate **build** from
-**execution**: finish engineering fixes and pass the pre-run gate before
-releasing significant or paid runs. Any edit to the frozen comparison contract
-or to an executing run's measured revision invalidates the affected evidence
-until re-verified.
-
-## Audit Gates (Unfiltered 2nd Opinion + Passing Verdict)
+Keep code review and scientific auditing separate: `reviewer` reviews repository
+code once when the branch is ready to merge (never in parallel with
+`research-reviewer` on every experiment tweak).
 
 Get an independent 2nd opinion from `research-reviewer` (a fresh session, and a
 different model family when available) by passing **unfiltered file paths, the
 pre-registered protocol/claim, and the audit question only**—never your summary,
-interpretation, or defense of the result.
+interpretation, or defense:
 
-1. **Pre-run gate** (before significant or paid compute spend, or before
-   trusting a new dataset or evaluator): requires a `valid` or `valid with
-   caveats` pre-run verdict.
-2. **Post-run gate** (before promoting a win, reporting headline numbers,
-   adopting a revised comparison, or **ruling out a variant or changing
-   research direction on the strength of a result**): inspect the receipt, raw
-   post-preprocessing inputs, and verbatim or visual outputs yourself, then
-   require a `valid` or `valid with caveats` post-run verdict. *(Routine
-   exploratory attempts discarded under an adaptive loop's pre-agreed selection
-   rule do not require a fresh reviewer on every iteration.)*
-3. **High-stakes kill-argument check (optional):** before a major promotion,
+1. **Pre-run gate (scoped strictly to the stage being released):** Required
+   **only** before paid spend, bulk generation (on the canary first), or locked
+   `CONFIRMATORY` runs. Requires `valid` or `valid with caveats`. For `$0`
+   exploratory probes and draft design docs, run a tiny pilot and inspect raw
+   outputs instead of pre-run auditing.
+2. **Post-run gate:** Required before promoting a win, reporting headline
+   numbers, adopting a revised comparison, or **ruling out a variant or changing
+   direction on a result**. Inspect the receipt, raw post-preprocessing inputs,
+   and verbatim or visual outputs yourself, then require `valid` or `valid with
+   caveats`. *(Routine exploratory attempts discarded under an adaptive
+   search's pre-agreed rule do not need a fresh audit on every iteration.)*
+3. **High-stakes kill-argument check (optional):** Before a major promotion,
    paper submission, or large compute commitment, ask a fresh
    `research-reviewer` to test the strongest plausible rejection argument
-   against the raw artifacts (supplementary to the stage verdict).
+   against the raw artifacts.
 
-Handle non-passing verdicts strictly:
-- **`needs evidence`** → collect the missing receipts, raw artifacts, or
-  controls and re-audit.
-- **`confounded`** → return to design or fix the defect and re-run. A failed
-  audit can trigger metric or baseline repair: freeze and independently review
-  the replacement protocol, then re-score or rerun all comparable arms and
-  audit the revised comparison before relying on it. **If confirmation results
-  informed the revision, label the revised comparison `EXPLORATORY`; confirm
-  it only on untouched reserved data under the newly frozen protocol.**
-- **No laundering loops:** never iterate `edit → re-audit → repeat until clean`
-  by rewording or dropping flagged spans. Re-audits confirm the underlying
-  defect is fixed or the unsupported claim is honestly withdrawn.
+Handle non-passing verdicts strictly—and cap pre-run loops:
 
-A human decision to proceed or spend under uncertainty is allowed, but that
-run stays labeled unverified—never report or promote it as verified evidence.
+- **`needs evidence`** → supply the missing receipts, raw artifacts, or controls
+  and re-audit.
+- **`confounded`** → fix the defect and re-run. If confirmation outputs informed
+  a metric or protocol revision, label the revised comparison `EXPLORATORY` and
+  confirm it only on untouched reserved data under the newly frozen protocol.
+- **Two-round pre-run cap:** One pre-run audit, its fixes, and one re-check. If
+  Round 2 still returns blocking findings—especially repeating in the same
+  defect class (such as heuristic regexes or spend-guard edge cases)—**stop
+  patching**: run `/structure-rethink` or escalate the open tradeoff to your
+  caller or the human. Never silently bypass a `confounded` verdict to run or
+  merge unverified.
+- **No laundering loops:** Never reword claims or drop flagged spans just to
+  clear an audit; fix the underlying defect or withdraw the unsupported claim.
 
-## Execute, Classify, and Supervise
+A human decision to proceed or spend under uncertainty is allowed, but that run
+stays labeled unverified—never report or promote it as verified evidence.
 
-- **One preflight owner:** Run one short (<5 min) non-confirmation preflight
-  per `/experiment-design` before any long job, and reuse its matching receipt
-  across follow-up steps.
-- **Keep runs recoverable and clean:** Resume from saved checkpoints rather
-  than adding fragile edge-case code; prune failed multi-GB checkpoints and
-  optimizer states once audited per project storage rules.
-- **Classify every run before interpreting it:**
-  - `calibration-only` — sizing, smoke test, threshold check; never promoted
-  - `infra-failure` — crash, OOM, misconfiguration; fix and log without scientific claims
-  - `official-candidate` — matches frozen manifest and receipt checks; eligible for audit
-  - `surprising` — unexpected jump, collapse, or contradiction; verify raw artifacts first
-  - `design-failure` — setup cannot answer the hypothesis; return to design
+## Execute, Iterate, and Verify Surprises
 
-## Verify Surprises Outside
+- **One realistic preflight:** Run one short (<5 min) non-confirmation preflight
+  per `/experiment-design` that exercises real sequence length/memory, serving
+  settings, and remote auth/resume before any long or paid job, and reuse its
+  matching receipt.
+- **Recoverable runs:** Resume long jobs from saved checkpoints rather than
+  adding fragile edge-case code; prune failed multi-GB checkpoints after
+  auditing.
+- **Bounded exploratory iteration (`EXPLORATORY` splits only):** When running an
+  adaptive search over a mutable recipe while keeping evaluation code, splits,
+  and rubrics fixed:
+  - Change one meaningful variable per attempt, make a clean git commit before
+    measuring, and record the attempt's receipt, metrics, and **causal
+    diagnosis of why** it moved *before* reverting a discard.
+  - On a plateau (consecutive discards or flat best), inspect raw failure
+    outputs and distill what was learned; the lead decides when to invert a
+    core assumption and start a fresh context instead of grinding in one long
+    transcript.
+  - If raw outputs expose a flawed or inverted metric, stop optimizing it; when
+    resuming under a revised metric, re-score the baseline and every comparable
+    retained attempt (including prior discards) from preserved outputs.
+- **Verify surprises outside:** After confirming a surprise on raw artifacts
+  (not a loader or infra bug), compare against external papers, repos, issue
+  trackers, and practitioner reports (`resources/frontier-scouting.md`), and
+  report whether and why your result agrees or differs.
 
-When a result surprises you or contradicts priors, verify it exhaustively on
-the raw artifacts first. Once verified (not an infra or loader bug), compare
-against external papers, repos, issue trackers, and practitioner reports
-(`resources/frontier-scouting.md`), and report whether and why your result
-agrees or differs.
+## Knowledge, Reporting, and Shipping
 
-## Research Memory and Context Hygiene
-
-Keep three distinct layers using the paths declared in the consuming project's
-`AGENTS.md` or KB (ask if none are configured):
-
-| Layer | Purpose | Hygiene rule |
-|---|---|---|
-| Program index | Cross-track state: best audited `CONFIRMATORY` results, active tracks, pointers | Update only for independently audited results or settled direction changes |
-| Rolling findings ledger | Distilled hypotheses, `CONFIRMATORY` vs `EXPLORATORY` outcomes, failure causes, ruled-out confounds | Cap around ~250 lines; prune superseded detail instead of appending raw logs |
-| Machine run ledger | Exhaustive record: run IDs, receipts, configs, raw output/log paths | Append every run including discards, crashes, and calibration runs |
-
-When an exploratory track plateaus, **fork and flush**: distill what was
-learned (including why prior attempts failed) into the findings ledger, invert
-a core assumption, and start a fresh context instead of grinding in one long
-transcript.
-
-## Report, Ship, and Publish
-
-- **No bare tables or hidden dips:** Report every capability and slice
-  separately (including regressions, dips, and before/after general-capability
-  deltas against base). Trace every reported number to a saved receipt or log,
-  and explain what it measures, on what data, compared against what, what the
-  difference means, and concrete raw examples.
+- **Knowledge capture (`/knowledge-layers`):** Keep raw receipts and run logs in
+  the run output directory, keep active track state in the work directory, and
+  **spawn `kb-lead` at research milestones**—whenever an independently audited
+  result settles, direction changes, a literature/scouting batch lands, or
+  before closing, archiving, or handing off a work item.
+- **Honest claims and full slices:** State each metric's claim ceiling directly
+  in headings and tables (never label unreviewed judge- or proxy-scored results
+  "Proven Successes"). Report every slice separately—including regressions,
+  dips, and before/after general-capability deltas against base—tracing every
+  number to a saved receipt or log with concrete raw examples.
 - **Ship code and KB:** Complete `/dev-workflow` through verification,
-  `/rethink-structure` (on sprawling experiment branches), `/post-dev`, and
-  `kb-lead` KB synthesis. `/dev-workflow`'s automatic push and PR instructions
+  `/structure-rethink` (on sprawling experiment branches), `/post-dev`, and
+  `kb-lead` synthesis. `/dev-workflow`'s automatic push and PR instructions
   apply **only to private destinations**; obtain explicit human approval before
   any public push, public PR, attachment upload, or model, dataset, space, or
   writeup publication.

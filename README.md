@@ -2,7 +2,7 @@
 
 An AI/ML research workflow layered on [meridian-dev-workflow](https://github.com/haowjy/meridian-dev-workflow).
 It includes that package's engineering team (`coder`, `routine-coder`, `reviewer`,
-`prober`, `investigator`, `/dev-workflow`, `/rethink-structure`) and adds
+`prober`, `investigator`, `/dev-workflow`, `/structure-rethink`) and adds
 experimental-validity checks for LLM, RL, vision, diffusion, and multimodal
 research.
 
@@ -18,15 +18,14 @@ meridian mars add haowjy/meridian-ml-workflow
 
 | Agent | Mode | Role |
 |---|---|---|
-| `research-lead` | primary | Leads an AI/ML research track from hypothesis and controls through independent audits, KB capture, and shipped PRs. Multiple tracks run in parallel as separate sessions. |
-| `research-tech` | subagent | ML research engineer (the `coder` equivalent for experiments): builds fail-closed harnesses, datasets, and training/eval code, and runs released replications, ablations, or bounded exploratory sweeps. |
-| `research-reviewer` | subagent | Read-only adversarial scientific auditor for pre-run design/data gates and post-run win/kill audits (`sandbox: read-only` is enforced natively on Codex/Claude; prefer an enforcing route like `astra`/`opus` or read-only copies when auditing live directories). |
+| `research-lead` | primary | Leads an AI/ML research track from hypothesis and controls through canaries, independent audits, milestone `kb-lead` capture, and shipped PRs. Multiple tracks run in parallel as separate sessions. |
+| `research-tech` | subagent | ML research engineer (the `coder` equivalent for experiments): builds fail-closed harnesses, datasets, and training/eval code, and runs released replications, ablations, or exploratory sweeps. |
+| `research-reviewer` | subagent | Read-only adversarial scientific auditor for paid/bulk-canary/`CONFIRMATORY` pre-run gates and post-run win/kill audits (`sandbox: read-only` is enforced natively on Codex/Claude; prefer an enforcing route like `astra`/`opus` or read-only copies when auditing live directories). |
 
 ## Skills
 
 | Skill | What it makes the agent do |
 |---|---|
-| `research-workflow` | Run an AI/ML track with pre-run and post-run independent audits, spend and proxy limits, a compact findings ledger alongside raw run receipts, external checks on verified surprises, and `/dev-workflow` PR shipping. |
-| `experiment-design` | Specify matched controls, ceilings, per-outcome claim limits, frozen content-hash manifests, fail-closed input checks, machine-generated receipts linking raw inputs to outputs, non-confirmation preflights, and domain checks (levers, data/splits, LLM/RL, image/multimodal). |
-| `experiment-audit` | Run a read-only pre-run or post-run audit of receipts, frozen manifests, raw inputs, full outputs (across winners, losers, and ruled-out arms), and recomputed metrics, ending in one of four verdicts (`valid`, `valid with caveats`, `needs evidence`, `confounded`). |
-| `experiment-loop` | Execute a bounded exploratory search inside a frozen manifest: one variable per attempt, causal failure logs, unbiased rescoring when a metric is revised, and escalation on plateaus. |
+| `research-workflow` | Run an AI/ML track with canary-before-scale discipline, stage-matched pre-run (capped at 2 rounds) and post-run independent audits, bounded exploratory iteration, milestone `kb-lead` capture, external checks on verified surprises, and `/dev-workflow` PR shipping. |
+| `experiment-design` | Specify matched controls, ceilings, claim limits, clean-git + split-hash provenance, fail-closed input checks, compact `receipt.json` links from raw inputs to outputs, realistic preflights, and domain checks (data/splits, LLM/RL/blind checks, image/multimodal). |
+| `experiment-audit` | Run a read-only pre-run or post-run audit of reachable scientific confounds—receipts, raw inputs, full outputs (across winners, losers, and ruled-out arms), and recomputed metrics—ending in one of four verdicts (`valid`, `valid with caveats`, `needs evidence`, `confounded`). |

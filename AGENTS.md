@@ -2,10 +2,9 @@
 
 An AI/ML research workflow layered on `meridian-dev-workflow`: a `research-lead` for
 experiment tracks, a `research-tech` (the ML equivalent of `coder` for fail-closed
-harnesses, datasets, fixed ablations, and bounded iteration loops), a read-only
-`research-reviewer` for independent experimental-validity audits, and four focused skills
-covering research lifecycle, unconfounded experiment design, adversarial audits, and
-bounded exploratory loops.
+harnesses, datasets, fixed ablations, and exploratory sweeps), a read-only
+`research-reviewer` for independent experimental-validity audits, and three focused skills
+covering research lifecycle, unconfounded experiment design, and adversarial audits.
 
 ## Rules
 
@@ -18,14 +17,15 @@ bounded exploratory loops.
   that list them in `load` or `available`.
 - **Keep the core domain-neutral.** Project-specific hardware, shared GPU locks, vendor
   billing rules, and account boundaries live in each consuming repo's `AGENTS.md` and KB.
-  Domain-specific ML checks live in triggered `resources/` files (`levers-and-knobs.md`,
-  `data-and-splits.md`, `llm-and-rl.md`, `image-and-multimodal.md`) and yield to the
-  consuming project's declared protocol.
+  Domain-specific ML checks live in triggered `resources/` files (`data-and-splits.md`,
+  `llm-and-rl.md`, `image-and-multimodal.md`) and yield to the consuming project's
+  declared protocol.
 
 ## Watching
 
-- **Initial release (`0.1.0`) — `research-lead`, `research-tech`, `research-reviewer`, and the four research skills:** On the first real ML/LLM/image research runs:
-  1. `research-lead` requires passing `research-reviewer` verdicts (`valid` or `valid with caveats`) before major spend, promotion, headline claims, and variant kills, never substitutes self-review for an independent auditor, and loads `/dev-workflow` before repo implementation starts.
-  2. `research-tech` separates build, preflight, and released execution, builds fail-closed harnesses with frozen-manifest hash checks and inspectable post-preprocessing input/output links, runs fixed replications without forcing `/experiment-loop` mutations, and restricts adaptive loops strictly to exploratory splits.
-  3. `research-reviewer` runs read-only inline inspections on raw inputs, receipts, and verbatim/visual outputs directly, blocks claims on `confounded` or `needs evidence` findings, and stays clean on sound runs without over-defense busywork.
-  4. Domain resources (`frontier-scouting.md`, `levers-and-knobs.md`, `data-and-splits.md`, `llm-and-rl.md`, `image-and-multimodal.md`) trigger when relevant, stay unread otherwise, and respect study-specific protocols (inference-only ablations, hosted endpoints, intentional synthetic-data studies, within-site vs cross-site splits).
+- **Audit-loop simplification & `kb-lead` cadence (28 Dec 2026):** On the next real multi-track ML research runs:
+  1. Pre-run `research-reviewer` gates fire only for paid spend, bulk-generation canaries, and locked `CONFIRMATORY` runs, stay scoped to the released stage, and stop after 2 rounds (`/structure-rethink` or escalation instead of 10+ round spirals or silent breakouts after `confounded`).
+  2. `research-reviewer` catches real confounds without blocking on forged-receipt / malicious-caller tampering or contrived heuristic-verifier fuzzing, and `reviewer` runs once before PR merge instead of duplicating `research-reviewer` on every experiment edit.
+  3. Clean-git + split/rubric-hash provenance replaces broad `*.py` SHA-256 manifest globs so `/structure-rethink` can delete dead code before merge and audited scripts live in git (not `work/`).
+  4. `research-lead` delegates edit/run loops to `research-tech`, runs small real-data canaries before scaling or hardening, and spawns `kb-lead` at milestones and before closing/archiving tracks.
+  5. Watch for under-auditing `$0` exploratory runs that later get promoted without a post-run audit, or `research-tech` missing adaptive-search discipline now that `experiment-loop` is folded into `research-workflow`.
