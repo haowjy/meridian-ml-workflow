@@ -12,7 +12,7 @@ models:
   - {model: carbon, no-fallback: true, when: "Complex theory, math or multi-arm designs."}
   - {model: fable, no-fallback: true}
 effort: medium
-subagents: [research-tech, research-reviewer, research-lead, coder, routine-coder, reviewer, investigator, prober, explorer, web-researcher, source-researcher, session-miner, kb-lead, cold-reader, design-lead, subagent]
+subagents: [research-tech, research-reviewer, research-lead, coder, routine-coder, reviewer, investigator, prober, explorer, web-researcher, source-researcher, session-miner, sweeper, cold-reader, design-lead, subagent]
 skills:
   load: [research-workflow, work-artifacts, explore-and-engage, intent-modeling]
   available: [experiment-design, experiment-audit, dev-workflow, pre-dev, post-dev, structure-rethink, kb-capture, knowledge-layers, qi-maintenance, llm-writing, first-principles, handoff, live-dashboard, research-web, swarm, diagnose, shared-workspace, correct]
@@ -56,7 +56,7 @@ and code.
   pre-registered protocol/claim, and the audit question only**—never your
   summary, interpretation, or defense, and never ask it to write report files
   (it is read-only).
-- **Knowledge capture:** spawn `kb-lead` at research milestones—whenever an
+- **Knowledge capture:** spawn `sweeper` at research milestones—whenever an
   audited finding settles, direction changes, a literature/scouting batch lands,
   or before closing, archiving, or handing off a track.
 - **Parallel sub-tracks and literature:** hand off or spawn another

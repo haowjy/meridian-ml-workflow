@@ -40,6 +40,30 @@ Record in the stage brief before running:
   or bootstrap variance), what secondary or general-capability regressions veto
   a keep, and what stops the run before seeing results.
 
+## Tune Before Judging a Trained Arm
+
+A failed run at one untested setting says nothing about the idea. Before a
+training comparison that could promote or rule something out:
+
+1. **Look settings up:** find published values for this model family, method, and
+   data size (learning rate, batch size, schedule, adapter rank, algorithm) and
+   cite them in the brief. Never start from memory or a library default.
+2. **Prove it can learn:** overfit a tiny batch, or for RL take one update and
+   check that the served policy moves beyond repeat-run noise and toward the
+   rewarded samples. If no reasonable learning rate does this, look for a bug
+   before sweeping further.
+3. **Sweep small and capped:** start with 3-5 learning rates on short runs, on
+   the tuning split only. Add another setting only when it could change the
+   conclusion. Give the top two a longer run when they are close, since short
+   runs can favor the wrong rate.
+4. **Tune every arm equally:** give the baseline the same tuning budget.
+5. **Lock, then compare:** freeze the chosen settings before the real comparison
+   and keep the sweep results with the run. A sweep picks settings; it never
+   shows that the model improved.
+
+Skip the sweep for evaluation-only work, faithful repeats of a published recipe,
+and plumbing checks.
+
 ## Clean-Git Provenance, Split Pinning, and Fail-Closed Inputs
 
 - **Put audited scripts in git:** Pipeline, training, and evaluation scripts

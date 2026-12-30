@@ -18,7 +18,7 @@ meridian mars add haowjy/meridian-ml-workflow
 
 | Agent | Mode | Role |
 |---|---|---|
-| `research-lead` | primary | Leads an AI/ML research track from hypothesis and controls through canaries, independent audits, milestone `kb-lead` capture, and shipped PRs. Multiple tracks run in parallel as separate sessions. |
+| `research-lead` | primary | Leads an AI/ML research track from hypothesis and controls through canaries, independent audits, milestone `sweeper` capture, and shipped PRs. Multiple tracks run in parallel as separate sessions. |
 | `research-tech` | subagent | ML research engineer (the `coder` equivalent for experiments): builds fail-closed harnesses, datasets, and training/eval code, and runs released replications, ablations, or exploratory sweeps. |
 | `research-reviewer` | subagent | Read-only adversarial scientific auditor for paid/bulk-canary/`CONFIRMATORY` pre-run gates and post-run win/kill audits (`sandbox: read-only` is enforced natively on Codex/Claude; prefer an enforcing route like `astra`/`opus` or read-only copies when auditing live directories). |
 
@@ -26,6 +26,6 @@ meridian mars add haowjy/meridian-ml-workflow
 
 | Skill | What it makes the agent do |
 |---|---|
-| `research-workflow` | Run an AI/ML track with canary-before-scale discipline, stage-matched pre-run (capped at 2 rounds) and post-run independent audits, bounded exploratory iteration, milestone `kb-lead` capture, external checks on verified surprises, and `/dev-workflow` PR shipping. |
+| `research-workflow` | Run an AI/ML track with canary-before-scale discipline, stage-matched pre-run (capped at 2 rounds) and post-run independent audits, bounded exploratory iteration, milestone `sweeper` capture, external checks on verified surprises, and `/dev-workflow` PR shipping. |
 | `experiment-design` | Specify matched controls, ceilings, claim limits, clean-git + split-hash provenance, fail-closed input checks, compact `receipt.json` links from raw inputs to outputs, realistic preflights, and domain checks (data/splits, LLM/RL/blind checks, image/multimodal). |
-| `experiment-audit` | Run a read-only pre-run or post-run audit of reachable scientific confounds—receipts, raw inputs, full outputs (across winners, losers, and ruled-out arms), and recomputed metrics—ending in one of four verdicts (`valid`, `valid with caveats`, `needs evidence`, `confounded`). |
+| `experiment-audit` | Run a read-only pre-run or post-run audit of reachable scientific confounds—receipts, raw inputs, full outputs (across winners, losers, and ruled-out arms), and recomputed metrics—ending in `ready` or `fix first` before a run, or `valid`, `valid with caveats`, `needs evidence` or `confounded` after one. |

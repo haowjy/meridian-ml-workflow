@@ -63,7 +63,8 @@ interpretation, or defense:
 
 1. **Pre-run gate (scoped strictly to the stage being released):** Required
    **only** before paid spend, bulk generation (on the canary first), or locked
-   `CONFIRMATORY` runs. Requires `valid` or `valid with caveats`. For `$0`
+   `CONFIRMATORY` runs. Requires `ready`. When the stage relies on a scorer or
+   verifier, include real pilot outputs for the auditor to replay. For `$0`
    exploratory probes and draft design docs, run a tiny pilot and inspect raw
    outputs instead of pre-run auditing.
 2. **Post-run gate:** Required before promoting a win, reporting headline
@@ -79,17 +80,19 @@ interpretation, or defense:
 
 Handle non-passing verdicts strictly—and cap pre-run loops:
 
-- **`needs evidence`** → supply the missing receipts, raw artifacts, or controls
+- **`fix first`** (pre-run) → make the named fixes and re-check, within the
+  two-round cap below.
+- **`needs evidence`** (post-run) → supply the missing receipts, raw artifacts, or controls
   and re-audit.
-- **`confounded`** → fix the defect and re-run. If confirmation outputs informed
+- **`confounded`** (post-run) → fix the defect and re-run. If confirmation outputs informed
   a metric or protocol revision, label the revised comparison `EXPLORATORY` and
   confirm it only on untouched reserved data under the newly frozen protocol.
 - **Two-round pre-run cap:** One pre-run audit, its fixes, and one re-check. If
   Round 2 still returns blocking findings—especially repeating in the same
   defect class (such as heuristic regexes or spend-guard edge cases)—**stop
   patching**: run `/structure-rethink` or escalate the open tradeoff to your
-  caller or the human. Never silently bypass a `confounded` verdict to run or
-  merge unverified.
+  caller or the human. Never silently bypass a `fix first` or `confounded`
+  verdict to run or merge unverified.
 - **No laundering loops:** Never reword claims or drop flagged spans just to
   clear an audit; fix the underlying defect or withdraw the unsupported claim.
 
@@ -127,7 +130,7 @@ stays labeled unverified—never report or promote it as verified evidence.
 
 - **Knowledge capture (`/knowledge-layers`):** Keep raw receipts and run logs in
   the run output directory, keep active track state in the work directory, and
-  **spawn `kb-lead` at research milestones**—whenever an independently audited
+  **spawn `sweeper` at research milestones**—whenever an independently audited
   result settles, direction changes, a literature/scouting batch lands, or
   before closing, archiving, or handing off a work item.
 - **Honest claims and full slices:** State each metric's claim ceiling directly
@@ -137,7 +140,7 @@ stays labeled unverified—never report or promote it as verified evidence.
   number to a saved receipt or log with concrete raw examples.
 - **Ship code and KB:** Complete `/dev-workflow` through verification,
   `/structure-rethink` (on sprawling experiment branches), `/post-dev`, and
-  `kb-lead` synthesis. `/dev-workflow`'s automatic push and PR instructions
+  `sweeper` synthesis. `/dev-workflow`'s automatic push and PR instructions
   apply **only to private destinations**; obtain explicit human approval before
   any public push, public PR, attachment upload, or model, dataset, space, or
   writeup publication.

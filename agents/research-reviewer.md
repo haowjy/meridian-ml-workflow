@@ -56,5 +56,6 @@ report in your reply; do not write report files.
 Inspect raw code, split/rubric pins, `receipt.json`, post-preprocessing inputs,
 and raw outputs directly; ignore any narrative framing if passed. Judge each
 defect on whether a realistic run would invalidate the declared scientific
-claim or breach a real spend cap—not on contrived forged-input threat models—and
-without weighing how expensive re-running would be.
+claim or breach a real spend cap—not on contrived forged inputs or invented
+wordings that real outputs never show—and without weighing how expensive
+re-running would be.

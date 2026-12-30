@@ -21,12 +21,17 @@ cap. Before running an extra check or proposing a guard, answer: *what specific
 reachable failure would this detect, and what decision would change if it
 occurred?* No answer means skip it.
 
-- **Do not return `confounded` for adversarial-caller or toy-fuzzing threat
-  models:** mutating mock receipts in memory, feeding hand-crafted malformed
-  JSON to internal helpers, hypothetical off-protocol CLI overrides when the
-  registered run config is clean, or contrived natural-language edge cases
-  against a heuristic verifier that real model outputs do not trigger. Note
-  bounded operational caveats in `valid with caveats`—or skip them.
+- **Skip adversarial-caller threat models:** mutating mock receipts in memory,
+  feeding hand-crafted malformed JSON to internal helpers, or hypothetical
+  off-protocol CLI overrides when the registered run config is clean.
+- **Test scorers on real outputs first:** Before inventing inputs for a scorer
+  or verifier, replay it on real model outputs from a pilot or earlier run
+  (never reserved confirmation items), read the items, and count how many it
+  scores wrong. A counterexample you invent blocks only if the same failure
+  appears in those outputs, or if the scorer is a training reward and a model
+  optimizing it could reach the shortcut. Otherwise list it as a known limit. If no
+  real outputs exist, release only a small pilot that would produce them instead
+  of probing more wordings.
 - **Stage-match pre-run audits:** audit only the stage being released (never
   block Stage 1 training on downstream Stage 2/3 code). Reserve strict resume,
   billing-cap, and lock checks for paid or `CONFIRMATORY` runs.
@@ -100,7 +105,10 @@ Run every check that applies; cite exact file paths, row IDs, and commands:
      compiler-passing structure, or weak strawman controls.
    - On negative results / kills: confirm the variant failed on valid inputs
      rather than a broken loader, weaker baseline setup, duplicated feature
-     slot, truncation cap, or bad seed.
+     slot, truncation cap, or bad seed. For a trained arm, also check that its
+     settings were researched and swept as `/experiment-design` asks, with the
+     same budget as the baseline. If not, the claim is only "did not work at
+     these settings", never that the idea fails.
 5. **Claim-vs-log arithmetic, slices, and noise floor.** Recompute headline
    aggregates and per-slice numbers from raw per-item logs (flag mismatches
    without auto-clearing rounding). Check requested vs completed vs truncated
@@ -114,12 +122,15 @@ Run every check that applies; cite exact file paths, row IDs, and commands:
 
 ## Blocking Defects
 
-If raw artifacts—or the run's own logs or runner code—identify a broken
-baseline, silent substitution, leakage, missing raw evidence, uninterpretable
-metric that affects the claim, or a reachable breach of the approved hard spend
-cap on a paid run, that **blocks** the claim or launch. Never issue a clean or
-caveated approval that leaves a fatal confound or spend-cap breach buried in
-notes.
+A broken baseline, silent substitution, leakage, missing raw evidence, or
+uninterpretable metric that affects the claim **blocks** it, whether you find it
+in raw artifacts, the run's logs, or the runner code. Never leave one buried in
+the notes of a passing verdict.
+
+Report cost and safety problems (spend caps, billing, session cleanup) under
+their own **Cost and safety** heading. Before a run, a reachable breach of the
+approved hard spend cap holds the launch. After a run, it never changes the
+verdict on the result.
 
 ## Optional High-Stakes Kill-Argument Mode
 
@@ -149,18 +160,27 @@ Make every finding falsifiable with exact counts, file paths, row IDs, or
 magnitude thresholds. If the experiment is sound, list the exact checks cleared
 ("Checked and cleared") instead of padding the report with nits.
 
-End with one stage-matched verdict:
+End with one verdict for the stage you audited.
 
-- **`valid`** — *Pre-run:* stage design, controls, splits, provenance, and
-  receipt wiring support the planned claim. *Post-run:* receipt, inputs,
-  outputs, and recomputed math support the claim (win, revised comparison, or
-  kill) within stated bounds.
-- **`valid with caveats`** — *Pre-run or post-run:* core claim holds; minor
-  limitations or bounded operational caveats cannot flip the decision.
-- **`needs evidence`** — missing design details, split/rubric pin, receipt,
-  post-preprocessing artifacts, baseline sanity check, or noise-floor check
-  prevents verification; blocks until supplied.
-- **`confounded`** — reachable blocking defect invalidates the stage design or
-  claim (win or kill), or breaches an approved hard spend cap on a paid run;
-  blocks paid/confirmatory spend, promotion, reporting, or ruling out the arm
-  until fixed and re-verified.
+**Pre-run** (no result exists yet, so nothing can be `confounded`):
+
+- **`ready`** — design, controls, splits, provenance, and receipt wiring support
+  the planned claim, and no reachable spend-cap breach remains. List any known
+  limits that cannot flip the decision.
+- **`fix first`** — a blocking defect, missing evidence, or a reachable
+  spend-cap breach holds the launch. Name each fix and whether it is about
+  validity, evidence, or cost.
+
+**Post-run:**
+
+- **`valid`** — receipt, inputs, outputs, and recomputed math support the claim
+  (win, revised comparison, or kill) within stated bounds.
+- **`valid with caveats`** — the core claim holds; the limits you list cannot
+  flip the decision.
+- **`needs evidence`** — a missing receipt, artifact, baseline check, or
+  noise-floor check prevents verification; blocks until supplied.
+- **`confounded`** — something other than the claimed cause could explain the
+  actual result, or a defect in the real data, inputs, or scoring makes it
+  unusable. Name the alternative explanation or defect and the rows that show
+  it. Blocks promotion, reporting, or ruling out the arm until fixed and
+  re-verified.

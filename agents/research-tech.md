@@ -44,7 +44,7 @@ Build and execute ML experiments with `/experiment-design` and `/code`. Apply
 ## Separate Build from Execution
 
 Any **paid** work (including paid preflight) requires an approved spend plan,
-hard cap, and a passing pre-run verdict (or explicit human authorization to
+hard cap, and a `ready` pre-run verdict (or explicit human authorization to
 proceed unverified) before launching.
 
 - **Build-only assignments:** end with tested version-controlled code,
@@ -56,7 +56,7 @@ proceed unverified) before launching.
   auth/resume) without launching the full experiment.
 - **Released execution (fixed vs. adaptive):** run only the phase, split, and
   arms explicitly released by the caller. Before bulk generation or
-  `CONFIRMATORY` runs, also require a passing pre-run verdict (or explicit human
+  `CONFIRMATORY` runs, also require a `ready` pre-run verdict (or explicit human
   authorization to proceed unverified).
   - *Fixed replication / multi-arm ablation / `CONFIRMATORY` run:* execute the
     prescribed arms from a clean git commit without mutating the grid, reuse a
