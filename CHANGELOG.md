@@ -4,6 +4,8 @@ Caveman style. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-30
+
 - Move to `meridian-dev-workflow` 0.41 (`>=0.41.0, <0.42.0`), which brings `meridian-base` 0.36, and require Mars `>=0.56.14` as both do.
 - `research-lead`, `/research-workflow`: spawn `sweeper` for milestone capture, the new name of `kb-lead`.
 - `/experiment-audit`, `/research-workflow`: pre-run audits now end in `ready` or `fix first`; `valid`, `valid with caveats`, `needs evidence` and `confounded` are for finished runs only. Cost and safety problems get their own heading: a spend-cap breach still holds a launch, never the verdict on a result.
