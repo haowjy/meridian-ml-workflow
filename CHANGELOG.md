@@ -4,6 +4,20 @@ Caveman style. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- RL/LLM logging contract (full turns, thinking, tool args/results, parse flags, prompt-group variance, separate sampler vs. trainer/ref logprobs), generous `max_tokens` guidance, trajectory-first inspection, and tightened ~5-item plain-English blind checks. ([#1](https://github.com/haowjy/meridian-ml-workflow/pull/1))
+- shared prompt-package PR checks, auto-release workflow, PR/issue templates, and moved `Watching` out of `AGENTS.md` into `docs/watching.md`. ([#1](https://github.com/haowjy/meridian-ml-workflow/pull/1))
+
+### Changed
+
+- hide `experiment-design` and `experiment-audit` from `/` menus, cascade shared skills (including `atlas` and `prior-art`) through `research-workflow` and `experiment-design` through `experiment-audit`, and wire `browser`, `autopilot`, and `im-going-to-sleep` into `research-lead`. ([#1](https://github.com/haowjy/meridian-ml-workflow/pull/1))
+- `research-lead` hands off independent experiment tracks the user may steer via `/handoff` instead of spawning opaque background leads, passes scratch folders to `sweeper`, and keeps throwaway scripts/dumps in runtime scratch instead of `work/`. ([#1](https://github.com/haowjy/meridian-ml-workflow/pull/1))
+
+### Removed
+
+- three redundant resource files (`experiment-audit/resources/{llm-and-rl,image-and-multimodal}.md`, `research-workflow/resources/frontier-scouting.md`), `Optional High-Stakes Kill-Argument Mode`, and cross-file repetition across `research-lead.md`, `experiment-audit`, and `data-and-splits.md`. ([#1](https://github.com/haowjy/meridian-ml-workflow/pull/1))
+
 ## [0.3.0] - 2026-12-30
 
 - Move to `meridian-dev-workflow` 0.41 (`>=0.41.0, <0.42.0`), which brings `meridian-base` 0.36, and require Mars `>=0.56.14` as both do.
