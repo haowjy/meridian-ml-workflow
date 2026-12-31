@@ -4,6 +4,8 @@ Caveman style. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-31
+
 ### Added
 
 - RL/LLM logging contract (full turns, thinking, tool args/results, parse flags, prompt-group variance, separate sampler vs. trainer/ref logprobs), generous `max_tokens` guidance, trajectory-first inspection, and tightened ~5-item plain-English blind checks. ([#1](https://github.com/haowjy/meridian-ml-workflow/pull/1))
