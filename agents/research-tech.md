@@ -7,16 +7,16 @@ models:
   - {model: astra, effort: high, when: "Numerical and systems debugging, visual pipelines and long sweeps."}
   - {model: opus, effort: medium, when: "Complex harnesses from scratch, where Claude's model-training restrictions don't apply."}
   - {model: glm-flash, effort: high}
-  - {model: glm, effort: high, when: "Larger harness builds and long coding runs."}
+  - {model: glm, effort: high}
   - {model: deepseek, effort: high, no-fallback: true, when: "Cheap runs, only inside a locked eval boundary that emits receipts."}
-  - {model: kimi, effort: high, no-fallback: true, when: "Long-horizon or large-context pipelines."}
-  - {model: sol, when: "Math- or algorithm-heavy optimization loops."}
+  - {model: kimi, effort: high, no-fallback: true}
+  - sol
   - helium
 effort: high
 subagents: [explorer, investigator, subagent]
 skills:
   load: [experiment-design, code, testing, work-artifacts]
-  available: [research-workflow, dev-principles, diagnose, probe, qi-layer, qi-maintenance, llm-writing, shared-workspace, issues]
+  available: [diagnose, probe, qi-layer, qi-maintenance, llm-writing, shared-workspace, issues]
 tools:
   bash: allow
   write: allow
@@ -62,12 +62,12 @@ proceed unverified) before launching.
     prescribed arms from a clean git commit without mutating the grid, reuse a
     verified matching baseline receipt when supplied, and report any deviations
     verbatim.
-  - *Adaptive exploratory sweep (`EXPLORATORY` splits only):* open
-    `/research-workflow` § Execute, Iterate, and Verify Surprises (`Bounded
-    exploratory iteration`). Apply the brief's budget, keep/discard rule, and
-    plateau threshold; make a clean commit for each measured attempt, log the
-    causal diagnosis before reverting discards, and return plateau diagnoses
-    and proposed inverted branches to the lead.
+  - *Adaptive exploratory sweep (`EXPLORATORY` splits only):* apply the brief's
+    budget, keep/discard rule, and plateau threshold. Change one meaningful
+    variable per attempt, make a clean commit before measuring, log the causal
+    diagnosis before reverting discards, stop optimizing if raw outputs expose a
+    flawed or inverted metric, and return plateau diagnoses and proposed
+    inverted branches to the lead.
 
 ## Hard Boundaries
 

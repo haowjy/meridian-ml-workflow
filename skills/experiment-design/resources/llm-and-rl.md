@@ -31,11 +31,18 @@ even when thinking is disabled).
   sources matter equally, select checkpoints on the unweighted macro mean
   rather than letting the largest corpus dominate.
 
-## Rollout Budgets and Overlong Masking
+## Rollout Budgets, Run Logging, and Overlong Masking
 
-- Profile uncapped completion and reasoning-token distributions on a small
-  sample before setting turn/episode caps so budgets do not silently truncate
-  valid trajectories.
+- **Give generous completion budgets and log parse failures:** Profile uncapped
+  completion and reasoning-token distributions on a small sample before setting
+  turn/episode caps so `max_tokens` does not silently truncate reasoning models.
+  Log exact truncation (`finish_reason=length`) and parse-failure rates
+  (unclosed `<think>`, malformed tool calls) every step.
+- **Save what cannot be recovered after the run:** Record full turns, thinking
+  traces, tool arguments and results, reward components, sampling settings,
+  per-prompt-group variance (`mixed` vs. `all pass` / `all fail`), and sampled
+  token IDs with sampler logprobs kept separate from trainer and reference
+  logprobs.
 - Watch overlong filtering (`mask_truncated_turns = true`): masking truncated
   episodes out of the loss hides runaway tool or reasoning loops from negative
   gradient. Track truncation rate every step; where multi-step collapse is a
@@ -76,12 +83,20 @@ even when thinking is disabled).
 
 ## Human Blind Checks
 
-When building a blind human spot-check or calibration sheet:
+When a result rests on taste or an automated scorer and arm labels would bias
+judgment:
 
-- Separate distinct evaluation axes instead of bundling them (for example,
-  novelty/freshness vs. engagement/quality) and include a **"Both Bad /
-  Neither"** option.
-- State plainly at the top what the rater is comparing (full scenes, premises,
-  edits) and define any task shorthand inline.
-- Spot-check 2 pairs first to catch obvious arm tells or broken prompts before
-  asking a human to rate 20+ pairs.
+- **Keep it small and unbiased:** Draw about 5 full items at random from raw run
+  logs (never reserved `CONFIRMATORY` items); humans stop early and notes repeat
+  after a handful. Show the full output alongside the real prompt/input—never
+  short excerpts—and match rendering settings across sides with filenames,
+  titles, and legends stripped of arm names.
+- **Frame plainly without jargon or leaks:** State at the top what is being
+  compared and what the answer decides, with one plain question free of rubric
+  jargon ("Which would you keep?" rather than "novelty" or "coherence").
+  Separate distinct axes only when needed, include **"Both bad / Neither"** and
+  a notes box, and keep arm names, scores, and expected outcomes out of the page
+  and chat until the read ends.
+- **Read notes before counts:** Shared flaws on both sides point at the prompt,
+  data, or harness and matter more than which side won. Accept partial reads and
+  never report a small spot check as a win rate.

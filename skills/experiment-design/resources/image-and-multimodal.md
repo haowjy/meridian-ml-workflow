@@ -36,8 +36,9 @@ massive corpora) before training and save its summary beside the split manifest:
   predeclare a CFG sweep across arms because optimal CFG shifts with compute
   and data scale.
 - **Diffusion/flow diagnostics:** bin training loss by timestep/noise level
-  (raw batch loss is dominated by timestep sampling noise) and lock validation
-  prompt sets before caching text-encoder embeddings.
+  (raw batch loss is dominated by timestep sampling noise), lock validation
+  prompt sets before caching text-encoder embeddings, and verify final weights
+  actually saved (so stop hooks do not omit final checkpoints).
 - **Verify graph/pipeline integrity:** watch `torch.compile` graph breaks under
   variable aspect-ratio bucketing, verify frozen-VAE latent scaling factors,
   and patch workflow graphs (e.g., ComfyUI JSON) at exact keys rather than
@@ -60,7 +61,8 @@ bias; short-run scores often fail to transfer to full training).
 - **Emit human-readable visual artifacts alongside JSON metrics:** fixed-seed
   paired contact sheets (baseline vs candidate side by side with exact
   seed/prompt captions), pixel/mask error heatmaps, and worst-case failure
-  grids.
+  grids; also keep unlabeled per-item files with item IDs so blind human spot
+  checks do not leak arm names.
 - **Design VLM judges to prove image reliance:** require observation-before-score
   anchoring, include an image-ablated (text-only) control, swap presentation
   order, and use cross-family judges to counter self-preference bias.

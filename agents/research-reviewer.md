@@ -9,13 +9,13 @@ models:
   - {model: glm, effort: high}
   - {model: kimi, effort: high, no-fallback: true, when: "Large-context or untrusted-repo audits."}
   - {model: deepseek, effort: high, no-fallback: true, when: "Script, diff and log checks only, never judgment from prose."}
-  - {model: carbon, no-fallback: true, when: "Complex math, theory or multi-arm designs."}
+  - {model: carbon, no-fallback: true}
   - sol
   - {model: fable, no-fallback: true}
 effort: medium
 skills:
   load: [experiment-audit]
-  available: [experiment-design, review-alignment, llm-writing]
+  available: [review-alignment, llm-writing]
 tools:
   bash: allow
   read: allow

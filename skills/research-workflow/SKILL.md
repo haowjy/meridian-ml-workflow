@@ -2,6 +2,9 @@
 name: research-workflow
 description: "Load for the lifecycle of an AI/ML research track: framing and skepticism rules, canary-before-scale discipline, stage-matched independent audit gates with a 2-round pre-run cap, exploratory iteration, milestone KB capture, and shipping verified code and findings."
 model-invocable: false
+skills:
+  load: [work-artifacts, explore-and-engage, intent-modeling]
+  available: [experiment-design, experiment-audit, dev-workflow, pre-dev, post-dev, structure-rethink, kb-capture, knowledge-layers, qi-maintenance, llm-writing, first-principles, prior-art, atlas, research-web, diagnose, shared-workspace]
 metadata:
   type: reference
 ---
@@ -23,11 +26,11 @@ evidence as unverified and hold the gated decision.
 ## Frame, Sources, and Spend
 
 - **Ground before building:** Check prior project work (`/explore-and-engage`)
-  and scout external baselines, papers, repos, and frontier signals
-  (`resources/frontier-scouting.md`) when an approach choice or direction is
-  open. Cite a saved file, run output, or read paper/URL for every claim; mark
-  memory or unopened links unchecked, treat social posts as leads, and check
-  papers for evals and transfer.
+  and scout external baselines, papers, repos, and issue trackers
+  (`/research-web`, `/prior-art`) when an approach choice or direction is open;
+  separate transferable mechanisms from scale. Cite a saved file, run output, or
+  read paper/URL for every claim; mark memory or unopened links unchecked, treat
+  social posts as leads, and check papers for evals and transfer.
 - **Label every run's split status:** `EXPLORATORY` (tuning, probing, adaptive
   search) or `CONFIRMATORY` (locked protocol evaluated once on a reserved
   confirmation split with zero adaptive retries or selection on its outputs).
@@ -73,10 +76,6 @@ interpretation, or defense:
    and verbatim or visual outputs yourself, then require `valid` or `valid with
    caveats`. *(Routine exploratory attempts discarded under an adaptive
    search's pre-agreed rule do not need a fresh audit on every iteration.)*
-3. **High-stakes kill-argument check (optional):** Before a major promotion,
-   paper submission, or large compute commitment, ask a fresh
-   `research-reviewer` to test the strongest plausible rejection argument
-   against the raw artifacts.
 
 Handle non-passing verdicts strictly—and cap pre-run loops:
 
@@ -121,23 +120,39 @@ stays labeled unverified—never report or promote it as verified evidence.
   - If raw outputs expose a flawed or inverted metric, stop optimizing it; when
     resuming under a revised metric, re-score the baseline and every comparable
     retained attempt (including prior discards) from preserved outputs.
+- **Inspect trajectories and shared causes before changing the recipe:** When a
+  reward moves, a result surprises you, or several failures cluster in one area,
+  inspect flagged raw trajectories (errors, truncations, unclosed `<think>`,
+  same-task flips, zero-variance prompt groups) to find the shared underlying
+  cause before tweaking hyperparameters or patching symptoms one by one.
 - **Verify surprises outside:** After confirming a surprise on raw artifacts
-  (not a loader or infra bug), compare against external papers, repos, issue
-  trackers, and practitioner reports (`resources/frontier-scouting.md`), and
-  report whether and why your result agrees or differs.
+  (not a loader or infra bug), compare against primary papers, repos, issue
+  trackers, and practitioner reports (`/research-web`), and report whether and
+  why your result agrees or differs.
 
 ## Knowledge, Reporting, and Shipping
 
 - **Knowledge capture (`/knowledge-layers`):** Keep raw receipts and run logs in
-  the run output directory, keep active track state in the work directory, and
-  **spawn `sweeper` at research milestones**—whenever an independently audited
-  result settles, direction changes, a literature/scouting batch lands, or
-  before closing, archiving, or handing off a work item.
+  the run output directory, active track state in the work directory, and
+  throwaway scripts, raw dumps, or temp artifacts in the runtime's scratch
+  folder (not `work/`). **Spawn `sweeper` at research milestones**—whenever an
+  independently audited result settles, direction changes, a literature/scouting
+  batch lands, or before closing, archiving, or handing off a work item—passing
+  any scratch folders used, and remove scratch only after `sweeper` reports.
 - **Honest claims and full slices:** State each metric's claim ceiling directly
   in headings and tables (never label unreviewed judge- or proxy-scored results
   "Proven Successes"). Report every slice separately—including regressions,
   dips, and before/after general-capability deltas against base—tracing every
   number to a saved receipt or log with concrete raw examples.
+- **Plain-English readouts and human spot checks:** When the user asks to spot
+  check results—or before promoting a result that rests on taste or an automated
+  score—offer a short blind read (`/experiment-design`
+  `resources/llm-and-rl.md` § Human Blind Checks) **first** whenever arm labels
+  would bias judgment (holding arm names and scores until the read ends; if
+  they skip it, say the result has had no human read). For unblinded
+  walkthroughs or after the blind read, lead with what changed and what needs
+  attention in plain words (no raw trainer field names or rubric jargon), paired
+  with real examples in `/atlas` or the project's viewer.
 - **Ship code and KB:** Complete `/dev-workflow` through verification,
   `/structure-rethink` (on sprawling experiment branches), `/post-dev`, and
   `sweeper` synthesis. `/dev-workflow`'s automatic push and PR instructions
