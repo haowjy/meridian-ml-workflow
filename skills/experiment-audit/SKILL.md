@@ -1,6 +1,7 @@
 ---
 name: experiment-audit
 description: "Load for an adversarial pre-run or post-run audit of an AI/ML experiment, dataset, or result before paid/confirmatory spend, promotion, headline reporting, or ruling out a variant: receipts, raw inputs/outputs, arithmetic, and verdicts."
+user-invocable: false
 model-invocable: false
 metadata:
   type: reference

@@ -1,6 +1,7 @@
 ---
 name: experiment-design
 description: "Load when designing or building an AI/ML experiment, dataset split, training recipe, or evaluation harness: matched controls, clean-git & split-hash provenance, fail-closed inputs, compact receipts, realistic preflights, and domain checks."
+user-invocable: false
 model-invocable: false
 metadata:
   type: reference

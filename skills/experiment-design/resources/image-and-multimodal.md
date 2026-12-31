@@ -60,7 +60,8 @@ bias; short-run scores often fail to transfer to full training).
 - **Emit human-readable visual artifacts alongside JSON metrics:** fixed-seed
   paired contact sheets (baseline vs candidate side by side with exact
   seed/prompt captions), pixel/mask error heatmaps, and worst-case failure
-  grids.
+  grids; also keep unlabeled per-item files with item IDs so blind human spot
+  checks do not leak arm names.
 - **Design VLM judges to prove image reliance:** require observation-before-score
   anchoring, include an image-ablated (text-only) control, swap presentation
   order, and use cross-family judges to counter self-preference bias.

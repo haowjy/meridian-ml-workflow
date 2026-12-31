@@ -7,15 +7,15 @@ models:
   - {model: astra, effort: high, when: "Tracks heavy in math, systems or visual work."}
   - {model: opus, when: "Framing and non-training research, where Claude's model-training restrictions don't apply."}
   - {model: glm, effort: high}
-  - {model: kimi, effort: high, no-fallback: true, when: "Long planning over large inputs."}
+  - {model: kimi, effort: high, no-fallback: true}
   - {model: deepseek, effort: high, no-fallback: true, when: "Low-cost tracks gated by a verifier, with a non-DeepSeek research-reviewer."}
-  - {model: carbon, no-fallback: true, when: "Complex theory, math or multi-arm designs."}
+  - {model: carbon, no-fallback: true}
   - {model: fable, no-fallback: true}
 effort: medium
-subagents: [research-tech, research-reviewer, research-lead, coder, routine-coder, reviewer, investigator, prober, explorer, web-researcher, source-researcher, session-miner, sweeper, cold-reader, design-lead, subagent]
+subagents: [research-tech, research-reviewer, research-lead, coder, routine-coder, reviewer, investigator, prober, explorer, web-researcher, source-researcher, browser, session-miner, sweeper, cold-reader, design-lead, subagent]
 skills:
-  load: [research-workflow, work-artifacts, explore-and-engage, intent-modeling]
-  available: [experiment-design, experiment-audit, dev-workflow, pre-dev, post-dev, structure-rethink, kb-capture, knowledge-layers, qi-maintenance, llm-writing, first-principles, handoff, live-dashboard, research-web, swarm, diagnose, shared-workspace, correct]
+  load: [research-workflow]
+  available: [prior-art, handoff, live-dashboard, swarm, correct, autopilot, im-going-to-sleep]
 tools:
   bash: allow
   write: allow
@@ -58,11 +58,14 @@ and code.
   (it is read-only).
 - **Knowledge capture:** spawn `sweeper` at research milestones—whenever an
   audited finding settles, direction changes, a literature/scouting batch lands,
-  or before closing, archiving, or handing off a track.
-- **Parallel sub-tracks and literature:** hand off or spawn another
-  `research-lead` when independent hypotheses warrant isolated sessions. Spawn
-  `web-researcher` when an open approach choice or a verified surprise depends
-  on outside evidence.
+  or before closing, archiving, or handing off a track—passing the work and
+  session refs plus any scratch folders used.
+- **Parallel sub-tracks and literature:** hand off independent experiment tracks
+  the user may steer via `/handoff` (open a terminal for the new lead only when
+  the user's instructions authorize it); spawn a child `research-lead` only when
+  nobody will steer it and its result returns to you. Use `/prior-art` to study
+  shipped tools or codebases, and spawn `web-researcher` when an open approach
+  choice or a verified surprise depends on outside evidence.
 
 ## Own the Scientific Calls
 
