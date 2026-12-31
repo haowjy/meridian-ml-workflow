@@ -4,7 +4,7 @@ description: "Load for the lifecycle of an AI/ML research track: framing and ske
 model-invocable: false
 skills:
   load: [work-artifacts, explore-and-engage, intent-modeling]
-  available: [experiment-design, experiment-audit, dev-workflow, pre-dev, post-dev, structure-rethink, kb-capture, knowledge-layers, qi-maintenance, llm-writing, first-principles, atlas, research-web, diagnose, shared-workspace]
+  available: [experiment-design, experiment-audit, dev-workflow, pre-dev, post-dev, structure-rethink, kb-capture, knowledge-layers, qi-maintenance, llm-writing, first-principles, prior-art, atlas, research-web, diagnose, shared-workspace]
 metadata:
   type: reference
 ---
@@ -26,11 +26,11 @@ evidence as unverified and hold the gated decision.
 ## Frame, Sources, and Spend
 
 - **Ground before building:** Check prior project work (`/explore-and-engage`)
-  and scout external baselines, papers, repos, and frontier signals
-  (`resources/frontier-scouting.md`) when an approach choice or direction is
-  open. Cite a saved file, run output, or read paper/URL for every claim; mark
-  memory or unopened links unchecked, treat social posts as leads, and check
-  papers for evals and transfer.
+  and scout external baselines, papers, repos, and issue trackers
+  (`/research-web`, `/prior-art`) when an approach choice or direction is open;
+  separate transferable mechanisms from scale. Cite a saved file, run output, or
+  read paper/URL for every claim; mark memory or unopened links unchecked, treat
+  social posts as leads, and check papers for evals and transfer.
 - **Label every run's split status:** `EXPLORATORY` (tuning, probing, adaptive
   search) or `CONFIRMATORY` (locked protocol evaluated once on a reserved
   confirmation split with zero adaptive retries or selection on its outputs).
@@ -76,10 +76,6 @@ interpretation, or defense:
    and verbatim or visual outputs yourself, then require `valid` or `valid with
    caveats`. *(Routine exploratory attempts discarded under an adaptive
    search's pre-agreed rule do not need a fresh audit on every iteration.)*
-3. **High-stakes kill-argument check (optional):** Before a major promotion,
-   paper submission, or large compute commitment, ask a fresh
-   `research-reviewer` to test the strongest plausible rejection argument
-   against the raw artifacts.
 
 Handle non-passing verdicts strictly—and cap pre-run loops:
 
@@ -130,9 +126,9 @@ stays labeled unverified—never report or promote it as verified evidence.
   same-task flips, zero-variance prompt groups) to find the shared underlying
   cause before tweaking hyperparameters or patching symptoms one by one.
 - **Verify surprises outside:** After confirming a surprise on raw artifacts
-  (not a loader or infra bug), compare against external papers, repos, issue
-  trackers, and practitioner reports (`resources/frontier-scouting.md`), and
-  report whether and why your result agrees or differs.
+  (not a loader or infra bug), compare against primary papers, repos, issue
+  trackers, and practitioner reports (`/research-web`), and report whether and
+  why your result agrees or differs.
 
 ## Knowledge, Reporting, and Shipping
 

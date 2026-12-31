@@ -36,8 +36,9 @@ massive corpora) before training and save its summary beside the split manifest:
   predeclare a CFG sweep across arms because optimal CFG shifts with compute
   and data scale.
 - **Diffusion/flow diagnostics:** bin training loss by timestep/noise level
-  (raw batch loss is dominated by timestep sampling noise) and lock validation
-  prompt sets before caching text-encoder embeddings.
+  (raw batch loss is dominated by timestep sampling noise), lock validation
+  prompt sets before caching text-encoder embeddings, and verify final weights
+  actually saved (so stop hooks do not omit final checkpoints).
 - **Verify graph/pipeline integrity:** watch `torch.compile` graph breaks under
   variable aspect-ratio bucketing, verify frozen-VAE latent scaling factors,
   and patch workflow graphs (e.g., ComfyUI JSON) at exact keys rather than

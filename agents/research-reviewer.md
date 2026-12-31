@@ -15,7 +15,7 @@ models:
 effort: medium
 skills:
   load: [experiment-audit]
-  available: [experiment-design, review-alignment, llm-writing]
+  available: [review-alignment, llm-writing]
 tools:
   bash: allow
   read: allow
