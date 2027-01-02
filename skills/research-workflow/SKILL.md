@@ -37,7 +37,8 @@ evidence as unverified and hold the gated decision.
 - **Proxy scope:** When a run uses a smaller, quantized, or reduced proxy that
   differs from the declared deployment or study target, treat it as a plumbing
   check—never as target calibration—and state explicitly what transfers.
-- **Spend discipline:** Prefer local and `$0` compute first. Before any paid
+- **Spend discipline:** Prefer local and `$0` compute first, while counting
+  agent orchestration, audits, and sweeps as real quota spend. Before any paid
   cloud or API run (including paid preflight), write the plan (what runs,
   expected cost or GPU-hours, hard stop) in the work directory and get human
   approval. When an instruction touches GPU time, money, or what counts as a
@@ -59,10 +60,11 @@ Keep code review and scientific auditing separate: `reviewer` reviews repository
 code once when the branch is ready to merge (never in parallel with
 `research-reviewer` on every experiment tweak).
 
-Get an independent 2nd opinion from `research-reviewer` (a fresh session, and a
-different model family when available) by passing **unfiltered file paths, the
-pre-registered protocol/claim, and the audit question only**—never your summary,
-interpretation, or defense:
+Get an independent 2nd opinion from a single `research-reviewer` (a fresh
+session, and a different model family when available within project/user model
+policy; add a second reviewer only for a specific risk a single pass would miss)
+by passing **unfiltered file paths, the pre-registered protocol/claim, and the
+audit question only**—never your summary, interpretation, or defense:
 
 1. **Pre-run gate (scoped strictly to the stage being released):** Required
    **only** before paid spend, bulk generation (on the canary first), or locked
@@ -135,10 +137,12 @@ stays labeled unverified—never report or promote it as verified evidence.
 - **Knowledge capture (`/knowledge-layers`):** Keep raw receipts and run logs in
   the run output directory, active track state in the work directory, and
   throwaway scripts, raw dumps, or temp artifacts in the runtime's scratch
-  folder (not `work/`). **Spawn `sweeper` at research milestones**—whenever an
-  independently audited result settles, direction changes, a literature/scouting
-  batch lands, or before closing, archiving, or handing off a work item—passing
-  any scratch folders used, and remove scratch only after `sweeper` reports.
+  folder (not `work/`). **Spawn `sweeper` at research milestones with durable
+  findings**—whenever an independently audited result settles, direction
+  changes, a literature/scouting batch lands, or before closing, archiving, or
+  handing off a work item worth preserving—passing any scratch folders used,
+  and remove scratch only after `sweeper` reports. Skip `sweeper` on trivial or
+  abandoned probes with nothing durable to keep.
 - **Honest claims and full slices:** State each metric's claim ceiling directly
   in headings and tables (never label unreviewed judge- or proxy-scored results
   "Proven Successes"). Report every slice separately—including regressions,
