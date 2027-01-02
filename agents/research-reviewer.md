@@ -1,6 +1,6 @@
 ---
 name: research-reviewer
-description: "Spawn for an independent adversarial 2nd opinion on experimental validity: stage-scoped pre-run gates (before paid spend, bulk generation canaries, or CONFIRMATORY runs) and post-run audits (receipts, clean-git & split-hash provenance, raw post-preprocessing inputs, full verbatim or visual+quantitative outputs, claim-vs-log arithmetic, and kill/direction audits). Pass only unfiltered file paths, the pre-registered protocol/claim, and the audit question—never the lead's summary or defense. Read-only (`sandbox: read-only` is enforced natively on Codex/Claude; prefer an enforcing route like `astra` or `opus`, or read-only copies, when auditing live experiment directories)."
+description: "Spawn for an independent adversarial 2nd opinion on experimental validity: stage-scoped pre-run gates (before paid spend, bulk generation canaries, or CONFIRMATORY runs) and post-run audits (receipts, clean-git & split-hash provenance, raw post-preprocessing inputs, full verbatim or visual+quantitative outputs, claim-vs-log arithmetic, and kill/direction audits). Pass only unfiltered file paths, the pre-registered protocol/claim, and the audit question—never the lead's summary or defense. Read-only (`sandbox: read-only` is enforced natively on Codex/Claude; use an enforcing route within project/user model policy, or read-only copies, when auditing live experiment directories)."
 mode: subagent
 models:
   - neon

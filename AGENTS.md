@@ -1,10 +1,12 @@
 # meridian-ml-workflow
 
-An AI/ML research workflow layered on `meridian-dev-workflow`: a `research-lead` for
-experiment tracks, a `research-tech` (the ML equivalent of `coder` for fail-closed
-harnesses, datasets, fixed ablations, and exploratory sweeps), a read-only
-`research-reviewer` for independent experimental-validity audits, and three focused skills
-covering research lifecycle, unconfounded experiment design, and adversarial audits.
+An AI/ML research workflow layered on `meridian-dev-workflow`: a
+`principal-investigator` for multi-track research programs, a `research-lead`
+for single experiment tracks, a `research-tech` (the ML equivalent of `coder`
+for fail-closed harnesses, datasets, fixed ablations, and exploratory sweeps),
+a read-only `research-reviewer` for independent experimental-validity audits,
+and five focused skills covering program direction, wave coordination, research
+lifecycle, unconfounded experiment design, and adversarial audits.
 
 ## Rules
 
