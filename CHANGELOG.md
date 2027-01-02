@@ -4,6 +4,8 @@ Caveman style. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.2] - 2027-01-02
+
 ### Added
 
 - `principal-investigator` primary agent and `mode-shift` skill for multi-track AI/ML research coordination without code or experiment execution. ([#2](https://github.com/haowjy/meridian-ml-workflow/pull/2))
