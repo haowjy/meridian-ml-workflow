@@ -4,6 +4,8 @@ Caveman style. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.3] - 2027-01-02
+
 ### Changed
 
 - `research-lead` skill now nudges mid-chat callers toward a separate primary `research-lead` session via `/handoff` while keeping inline execution when already in `research-lead` or requested. ([#3](https://github.com/haowjy/meridian-ml-workflow/pull/3))
