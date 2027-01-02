@@ -5,8 +5,9 @@ An AI/ML research workflow layered on `meridian-dev-workflow`: a
 for single experiment tracks, a `research-tech` (the ML equivalent of `coder`
 for fail-closed harnesses, datasets, fixed ablations, and exploratory sweeps),
 a read-only `research-reviewer` for independent experimental-validity audits,
-and five focused skills covering program direction, wave coordination, research
-lifecycle, unconfounded experiment design, and adversarial audits.
+and six focused skills covering program direction, single-track research
+leadership, wave coordination, research lifecycle, unconfounded experiment
+design, and adversarial audits.
 
 ## Rules
 

@@ -28,6 +28,7 @@ meridian mars add haowjy/meridian-ml-workflow
 | Skill | What it makes the agent do |
 |---|---|
 | `principal-investigator` | Run as the home research director across tracks: triage literature vs. empirical questions, manage the agenda and shared resources, hand off autonomous `research-lead` waves, synthesize findings, and capture milestones. |
+| `research-lead` | Lead a single AI/ML research track inline or via the `research-lead` agent: delegate builds/execution, run stage-matched independent audits, own scientific calls, and ship verified findings and code. |
 | `research-waves` | Working method for coordinating autonomous parallel research tracks in bounded waves: mission-command handoffs without mid-track permission loops, deterministic shared-resource locks, short exception-only handbacks, and between-wave synthesis with periodic coordinator rotation. |
 | `research-workflow` | Run an AI/ML track with canary-before-scale discipline, stage-matched pre-run (capped at 2 rounds) and post-run independent audits, bounded exploratory iteration, milestone `sweeper` capture, external checks on verified surprises, and `/dev-workflow` PR shipping. |
 | `experiment-design` | Specify matched controls, ceilings, claim limits, clean-git + split-hash provenance, fail-closed input checks, compact `receipt.json` links from raw inputs to outputs, realistic preflights, and domain checks (data/splits, LLM/RL/blind checks, image/multimodal). |
