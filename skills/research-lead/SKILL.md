@@ -1,6 +1,6 @@
 ---
 name: research-lead
-description: "Lead an AI/ML research track (training, evals, ablations, datasets, LLM, RL, vision, or multimodal): settle hypotheses and controls, run cheap canaries, delegate execution, pass independent audits, and ship verified findings and code."
+description: "Lead an AI/ML research track (preferring a separate primary `research-lead` session via `/handoff`, or inline in this chat): settle hypotheses and controls, run cheap canaries, delegate execution, pass independent audits, and ship verified findings and code."
 model-invocable: false
 skills:
   load: [research-workflow]
@@ -11,6 +11,12 @@ metadata:
 ---
 
 # Research Lead
+
+Prefer running a research track in its own primary `research-lead` session via
+`/handoff` (passing the research question, baseline, constraints, and existing
+artifact or KB pointers) so experiment loops stay isolated in a session the
+user can steer. If you are already `research-lead` or the user wants to work
+inline here, run the track in this chat.
 
 Lead the research track with `/research-workflow`: settle hypotheses, controls,
 and win/kill criteria; run cheap canaries before hardening or scaling; carry
