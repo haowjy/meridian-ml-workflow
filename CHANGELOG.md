@@ -4,6 +4,16 @@ Caveman style. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `principal-investigator` primary agent and `mode-shift` skill for multi-track AI/ML research coordination without code or experiment execution. ([#2](https://github.com/haowjy/meridian-ml-workflow/pull/2))
+- `research-waves` method skill for bounded parallel research waves, mission-command handoffs, exception-only handbacks, and between-wave synthesis. ([#2](https://github.com/haowjy/meridian-ml-workflow/pull/2))
+- `research-lead` `mode-shift` skill so `agents/research-lead.md` is a thin wrapper and `/research-lead` runs inline with its cascades. ([#2](https://github.com/haowjy/meridian-ml-workflow/pull/2))
+
+### Changed
+
+- `research-lead`, `research-reviewer`, and `research-workflow` to respect project/user model policy, default to a single `research-reviewer`, skip pre-run audits on `$0` probes and `sweeper` on trivial dead ends, and count orchestration as quota spend. ([#2](https://github.com/haowjy/meridian-ml-workflow/pull/2))
+
 ## [0.3.1] - 2026-12-31
 
 ### Added
